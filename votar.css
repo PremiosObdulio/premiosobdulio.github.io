@@ -10,7 +10,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 .tira-pasos button { flex: none; width: 50px; height: 50px; padding: 0; border: 3px solid transparent; border-radius: 50%; background: none; transition: transform .25s var(--suave); }
 .tira-pasos button:first-child { margin-left: auto; }
 .tira-pasos button:last-child { margin-right: auto; }
-.tira-pasos img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; opacity: .45; }
+.tira-pasos img { width: 100%; height: 100%; object-fit: contain; opacity: .55; }
 .tira-pasos .votada { border-color: var(--oro); }
 .tira-pasos .votada img, .tira-pasos [aria-current] img { opacity: 1; }
 .tira-pasos [aria-current] { border-color: var(--marfil); transform: scale(1.12); }
@@ -28,7 +28,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   animation: entra-paso .4s var(--suave);
 }
 @keyframes entra-paso { from { opacity: 0; transform: translateX(46px); } }
-.paso-dibujo { width: 100%; height: 100%; min-height: 0; object-fit: cover; contain: size; }
+.paso-dibujo { width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: clamp(16px, 3vw, 40px); box-sizing: border-box; contain: size; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .35)); }
 .paso-lado { display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 3.4svh, 38px); padding: clamp(14px, 3.4svh, 44px) clamp(20px, 3vw, 44px); }
 .paso-titulo h3 { font: 400 clamp(2rem, min(4.6vw, 8.4svh), 4.4rem)/1.08 var(--titular); outline: 0; }
 .paso-titulo p { margin-top: 6px; font-size: clamp(1.05rem, 1.6vw, 1.4rem); font-weight: 600; }
@@ -78,7 +78,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   .tira-pasos button { width: 46px; height: 46px; }
   .paso { margin-top: 8px; }
   .paso.activo { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
-  .paso-dibujo { height: clamp(90px, calc(100svh - 666px), 240px); object-position: 50% 38%; contain: none; }
+  .paso-dibujo { height: clamp(90px, calc(100svh - 666px), 240px); object-fit: contain; padding: 10px 0 0; object-position: 50% 50%; contain: none; }
   .paso-lado { justify-content: flex-start; gap: 12px; padding: 10px 10px 14px; }
   .paso-titulo { text-align: center; }
   .paso-titulo p { margin-top: 2px; }
@@ -140,7 +140,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 
 /* ---------- Opciones con foto: enteras y en grande ---------- */
 .paso.con-fotos.activo { display: block; min-height: 0; padding: clamp(12px, 1.6vw, 24px); }
-.con-fotos .paso-dibujo { float: left; width: clamp(76px, 12svh, 120px); height: clamp(76px, 12svh, 120px); margin-right: clamp(12px, 1.6vw, 24px); contain: none; object-position: center; }
+.con-fotos .paso-dibujo { float: left; width: clamp(76px, 12svh, 120px); height: clamp(76px, 12svh, 120px); margin-right: clamp(12px, 1.6vw, 24px); padding: 0; contain: none; object-position: center; }
 .con-fotos .paso-lado { display: block; padding: 0; }
 .con-fotos .paso-titulo { display: flex; flex-direction: column; justify-content: center; min-height: clamp(76px, 12svh, 120px); padding: 0; text-align: left; }
 .con-fotos .paso-titulo h3 { font-size: clamp(1.7rem, min(4.4vw, 7svh), 3.6rem); }
