@@ -683,12 +683,12 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Claudia y su flequillo", foto: "fotos/opciones/foto-1.jpg", forma: 0.740 },
     { nombre: "Fiesta dura en el coche de Simba", foto: "fotos/opciones/foto-2.jpg", forma: 0.747 },
     { nombre: "Marta y su culo", foto: "fotos/opciones/foto-3.jpg", forma: 0.743 },
-    { nombre: "MÃ¡s culos", foto: "fotos/opciones/foto-4.jpg", forma: 1.193 },
+    { nombre: "Más culos", foto: "fotos/opciones/foto-4.jpg", forma: 1.193 },
     { nombre: "Lo que le gusta a la Luci", foto: "fotos/opciones/foto-5.jpg", forma: 0.561 },
-    { nombre: "Â¿QuiÃ©nes son estos?", foto: "fotos/opciones/foto-6.jpg", forma: 0.738 },
+    { nombre: "¿Quiénes son estos?", foto: "fotos/opciones/foto-6.jpg", forma: 0.738 },
     { nombre: "Ana y su amante", foto: "fotos/opciones/foto-7.jpg", forma: 0.747 },
     { nombre: "Otro culo", foto: "fotos/opciones/foto-8.jpg", forma: 0.753 },
-    { nombre: "Luci y su caÃ­da", foto: "fotos/opciones/foto-9.jpg", forma: 0.745 },
+    { nombre: "Luci y su caída", foto: "fotos/opciones/foto-9.jpg", forma: 0.745 },
   ],
 };
 
