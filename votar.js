@@ -3,7 +3,7 @@
    Una categoría por pantalla y, al final, la papeleta para repasar.
    Guardar los votos es cosa de script.js; aquí solo se pasa de pantalla.
 ============================================================ */
-import { el, separarVotos, enLetras, VOTOS_POR_CATEGORIA } from "./resultados.js?v=60";
+import { el, separarVotos, enLetras, VOTOS_POR_CATEGORIA } from "./resultados.js?v=61";
 
 // La pregunta y el color de cada categoría (el color es el del fondo de su dibujo)
 const ESTILO = {

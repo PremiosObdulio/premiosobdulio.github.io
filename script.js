@@ -3,22 +3,23 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=60";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=60";
+} from "./resultados.js?v=61";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=61";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
-const URL_HOJA = "";
+const URL_HOJA = "https://script.google.com/macros/s/AKfycbzwFMSQouSl8DARNrJRa8WY3tbSbpXuE0qmugHxj5F7PkrSMXoxUnaXPDHtRLVXv5nF/exec";
 
 async function pedirALaHoja(accion, datos = {}) {
   const respuesta = await fetch(URL_HOJA, {
     method: "POST",
+    // Tildes y eñes como \u00ed: Google lee mal el texto con acentos
     body: JSON.stringify({
       accion,
       usuario: localStorage.getItem("usuarioLogueado"),
       clave: localStorage.getItem("claveObdulio"),
       ...datos
-    })
+    }).replace(/[\u0080-\uffff]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"))
   });
   const json = await respuesta.json();
   if (json.error) throw new Error(json.error);
@@ -67,15 +68,15 @@ async function pedirALaHoja(accion, datos = {}) {
 const loginMap = {
   // Se entra con el nombre de verdad; en el reparto y al votar sale el mote.
   // PROVISIONAL: fotos con emoji y contraseñas aquí mientras no haya hoja de Google.
-  "Ana": { mote: "José Antonia", clave: "poli7", foto: "fotos/participantes/ana.jpg", avatar: "fotos/participantes/caras/ana.jpg?v=2" },
-  "La Luci": { mote: "Roberta", clave: "basket3", foto: "fotos/participantes/la-luci.jpg", avatar: "fotos/participantes/caras/la-luci.jpg?v=2" },
-  "Marta": { mote: "Isidora", clave: "barba5", foto: "fotos/participantes/marta.jpg", avatar: "fotos/participantes/caras/marta.jpg?v=2" },
-  "Lucía": { mote: "Asier", clave: "anillo8", foto: "fotos/participantes/lucia.jpg", avatar: "fotos/participantes/caras/lucia.jpg?v=2" },
-  "Laura Dueñas": { mote: "Gon", clave: "morros4", foto: "fotos/participantes/laura-duenas.jpg", avatar: "fotos/participantes/caras/laura-duenas.jpg?v=2" },
-  "Nuria": { mote: "Juanilla", clave: "flamenca6", foto: "fotos/participantes/nuria.jpg", avatar: "fotos/participantes/caras/nuria.jpg?v=2" },
-  "Laura Moreno": { mote: "Calamara", clave: "calamar2", foto: "fotos/participantes/laura-moreno.jpg", avatar: "fotos/participantes/caras/laura-moreno.jpg?v=2" },
-  "Claudia": { mote: "María Porras", clave: "cigarro9", foto: "fotos/participantes/claudia.jpg", avatar: "fotos/participantes/caras/claudia.jpg?v=2" },
-  "Irene": { mote: "Miguelita", clave: "lengua1", foto: "fotos/participantes/irene.jpg", avatar: "fotos/participantes/caras/irene.jpg?v=2" }
+  "Ana": { mote: "José Antonia", foto: "fotos/participantes/ana.jpg", avatar: "fotos/participantes/caras/ana.jpg?v=2" },
+  "La Luci": { mote: "Roberta", foto: "fotos/participantes/la-luci.jpg", avatar: "fotos/participantes/caras/la-luci.jpg?v=2" },
+  "Marta": { mote: "Isidora", foto: "fotos/participantes/marta.jpg", avatar: "fotos/participantes/caras/marta.jpg?v=2" },
+  "Lucía": { mote: "Asier", foto: "fotos/participantes/lucia.jpg", avatar: "fotos/participantes/caras/lucia.jpg?v=2" },
+  "Laura Dueñas": { mote: "Gon", foto: "fotos/participantes/laura-duenas.jpg", avatar: "fotos/participantes/caras/laura-duenas.jpg?v=2" },
+  "Nuria": { mote: "Juanilla", foto: "fotos/participantes/nuria.jpg", avatar: "fotos/participantes/caras/nuria.jpg?v=2" },
+  "Laura Moreno": { mote: "Calamara", foto: "fotos/participantes/laura-moreno.jpg", avatar: "fotos/participantes/caras/laura-moreno.jpg?v=2" },
+  "Claudia": { mote: "María Porras", foto: "fotos/participantes/claudia.jpg", avatar: "fotos/participantes/caras/claudia.jpg?v=2" },
+  "Irene": { mote: "Miguelita", foto: "fotos/participantes/irene.jpg", avatar: "fotos/participantes/caras/irene.jpg?v=2" }
 };
 
 /* ============================
@@ -176,7 +177,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
    CONTROL DE ACCESO 
 ============================ */
 // Administradores: los únicos que ven los resultados
-const ADMINS = [];   // PENDIENTE: nombres de quienes pueden ver los resultados
+const ADMINS = ["Claudia", "Lucía"];
 
 function esAdmin() {
   return ADMINS.includes(localStorage.getItem("usuarioLogueado"));
