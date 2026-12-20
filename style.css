@@ -639,3 +639,39 @@ body:has(#login[style*="block"]) footer { display: none; }
 .entrada:hover .abanico img:nth-child(1) { transform: translateX(-118%) rotate(-22deg); }
 .entrada:hover .abanico img:nth-child(3) { transform: translateX(18%) rotate(22deg); }
 @media (max-width: 760px) { .abanico img { width: 30%; } }
+
+/* ===== El reparto: polaroids en el tablón ===== */
+#participantes { position: relative; background:
+  radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,214,170,.22), transparent 70%),
+  radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 1.5px) 0 0 / 14px 14px,
+  linear-gradient(180deg, #5c1222, var(--granate-hondo) 45%, var(--noche)); color: var(--papel); }
+#participantes .cabecera h2 { color: var(--papel); text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+#participantes .cabecera > p:not(.ornamento) { color: var(--rosa); }
+#participantes .ornamento { color: var(--rosa); }
+#participantes .grid-participantes { grid-template-columns: repeat(auto-fill, minmax(min(210px, 40vw), 1fr)); gap: clamp(34px, 4.5vw, 60px) clamp(18px, 3vw, 40px); max-width: 1200px; }
+#participantes .participante { --g: -3deg; position: relative; display: block; padding: 12px 12px 0; background: #fffdf8; box-shadow: 0 2px 3px rgba(0,0,0,.25), 0 22px 40px -16px rgba(0,0,0,.75); transform: rotate(var(--g)); transition: transform .4s var(--suave), box-shadow .4s; }
+#participantes .participante:nth-child(3n+2) { --g: 2.5deg; transform: rotate(var(--g)) translateY(14px); }
+#participantes .participante:nth-child(3n) { --g: -1deg; }
+#participantes .participante:nth-child(4n) { --g: 4deg; }
+#participantes .participante::before { content: ""; position: absolute; z-index: 3; top: -13px; left: 50%; width: 92px; height: 28px; background: rgba(242, 220, 200, .78); box-shadow: 0 1px 3px rgba(0,0,0,.2); transform: translateX(-50%) rotate(calc(var(--g) * -1.6)); clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%); }
+#participantes .participante img { display: block; width: 100%; aspect-ratio: 4 / 5; border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); filter: saturate(1.05) contrast(1.03); transform: none; }
+#participantes .participante h3 { margin: 10px 0 0; padding: 0; border: 0; color: var(--oro); font: 700 clamp(1.7rem, 2.4vw, 2.1rem)/1 'Caveat', cursive; transform: rotate(-2deg); }
+#participantes .participante .nombre-real { margin: 2px 0 0; padding-bottom: 14px; color: #8a7479; }
+#participantes .participante::after { content: "Nominada"; position: absolute; z-index: 3; top: 18px; right: -10px; padding: 5px 10px; border: 2px solid var(--rojo); border-radius: 4px; color: var(--rojo); background: rgba(255,253,248,.88); font: 800 .66rem/1 var(--texto); letter-spacing: .16em; text-transform: uppercase; transform: rotate(12deg); opacity: 0; transition: opacity .25s, transform .35s var(--suave); }
+@media (hover: hover) {
+  #participantes .participante img { filter: saturate(1.05) contrast(1.03); }
+  #participantes .participante:hover, #participantes .participante:focus-visible { z-index: 5; transform: rotate(0) translateY(-10px) scale(1.06); box-shadow: 0 2px 3px rgba(0,0,0,.25), 0 34px 60px -18px rgba(0,0,0,.85); }
+  #participantes .participante:hover img { filter: saturate(1.15); transform: none; }
+  #participantes .participante:hover h3 { color: var(--oro); }
+  #participantes .participante:hover::after { opacity: 1; transform: rotate(-8deg) scale(1.05); }
+}
+@media (max-width: 640px) {
+  #participantes .grid-participantes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
+  #participantes .participante { padding: 8px 8px 0; }
+  #participantes .participante::before { width: 64px; height: 22px; top: -10px; }
+  #participantes .participante h3 { font-size: 1.45rem; }
+  #participantes .participante .nombre-real { padding-bottom: 10px; font-size: .62rem; }
+}
+#participantes .grid-participantes { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1400px; }
+#participantes .participante { width: clamp(190px, 16vw, 236px); }
+@media (max-width: 640px) { #participantes .participante { width: calc(50% - 8px); } }
