@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=29";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=29";
+} from "./resultados.js?v=30";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=30";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -679,6 +679,19 @@ const CATEGORIAS_VOTACION = {
   "Huella digital": PERSONAS,
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
+  "Vídeo del año": [
+    { nombre: "Las vistas del baño", video: "videos/votar/video-1.mp4", poster: "videos/votar/video-1.jpg", forma: 0.564 },
+    { nombre: "Escondida", video: "videos/votar/video-2.mp4", poster: "videos/votar/video-2.jpg", forma: 0.564 },
+    { nombre: "El megáfono", video: "videos/votar/video-3.mp4", poster: "videos/votar/video-3.jpg", forma: 0.750 },
+    { nombre: "El paseíto", video: "videos/votar/video-4.mp4", poster: "videos/votar/video-4.jpg", forma: 0.564 },
+    { nombre: "La diana", video: "videos/votar/video-5.mp4", poster: "videos/votar/video-5.jpg", forma: 0.558 },
+    { nombre: "Bailando en la calle", video: "videos/votar/video-6.mp4", poster: "videos/votar/video-6.jpg", forma: 0.558 },
+    { nombre: "La bolsa", video: "videos/votar/video-7.mp4", poster: "videos/votar/video-7.jpg", forma: 0.564 },
+    { nombre: "En el césped", video: "videos/votar/video-8.mp4", poster: "videos/votar/video-8.jpg", forma: 0.564 },
+    { nombre: "Subida a la silla", video: "videos/votar/video-9.mp4", poster: "videos/votar/video-9.jpg", forma: 0.564 },
+    { nombre: "Las Shrek en el pasillo", video: "videos/votar/video-10.mp4", poster: "videos/votar/video-10.jpg", forma: 0.558 },
+    { nombre: "Shrek en la oscuridad", video: "videos/votar/video-11.mp4", poster: "videos/votar/video-11.jpg", forma: 0.561 },
+  ],
   "Fiesta del año": [
     { nombre: "España campeona", foto: "fotos/opciones/fiesta-1.jpg", forma: 1.193 },
     { nombre: "Todas de negro", foto: "fotos/opciones/fiesta-2.jpg", forma: 0.761 },
