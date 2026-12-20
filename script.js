@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=8";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=8";
+} from "./resultados.js?v=9";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=9";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -381,54 +381,21 @@ window.closeVideoLightboxHard = function () {
   });
 })();
 /* ============================================
-   HERO LATERAL — CASCADA INFINITA DE IMÁGENES
+   EL CAMERINO — FOTOS COLGADAS DE CUERDAS
+   Cada pocos segundos una foto se da la vuelta y
+   enseña otra. Tocando una se ve en grande.
 ============================================ */
 (function () {
-  const SEGUNDOS_POR_FOTO = 6;       // velocidad (menos = mas rapido)
-  const FOTOS_POR_LADO = 60;         // fotos por columna
-
   const TOTAL_FOTOS = 73;            // fotos/tiras/1.jpg ... 73.jpg
   const QUITADAS = [];               // numeros que no deben salir, ej: [12, 57]
+  const SEGUNDOS_CAMBIO = 2.6;       // cada cuanto se da la vuelta una foto
 
   const TODAS = Array.from({ length: TOTAL_FOTOS }, (_, i) => i + 1)
     .filter(n => !QUITADAS.includes(n))
     .map(n => `fotos/tiras/${n}.jpg`);
 
-  // Videos sin sonido: videos/1.mp4 ... con su portada videos/1.jpg. Cada numero es ancho / alto.
-  // Para quitar uno, borra su linea.
-  const VIDEOS = [
-    // [1, 0.5625],
-  ];
-
-  // Solo se cargan y se reproducen los videos que estan a la vista
-  const vigilante = new IntersectionObserver(entradas => entradas.forEach(({ target: video, isIntersecting }) => {
-    if (!isIntersecting) { video.pause(); return; }
-    if (!video.getAttribute("src")) video.src = video.dataset.src;
-    video.play().catch(() => {});   // si el movil no deja, se queda la portada
-  }), { rootMargin: "0px 150px" });
-
-  function crearVideo([numero, proporcion]) {
-    const video = document.createElement("video");
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.preload = "none";
-    video.poster = `videos/${numero}.jpg`;
-    video.dataset.src = `videos/${numero}.mp4`;
-    video.style.aspectRatio = proporcion;
-    vigilante.observe(video);
-    return video;
-  }
-
-  // Reparte los videos entre las fotos, a la misma distancia unos de otros
-  function intercalar(fotos, videos) {
-    const tira = fotos.slice();
-    const hueco = (fotos.length + videos.length) / (videos.length || 1);
-    videos.forEach((v, i) => tira.splice(Math.floor(i * hueco) + 1, 0, v));
-    return tira;
-  }
+  const cont = document.getElementById("tendedero");
+  if (!cont || !TODAS.length) return;
 
   function mezclar(arr) {
     const a = arr.slice();
@@ -439,50 +406,103 @@ window.closeVideoLightboxHard = function () {
     return a;
   }
 
-  function crearHeroMarquee(selector, imagenes, direccion = "up") {
-    const cont = document.querySelector(selector + " .hero-stage");
-    if (!cont) return;
+  let reserva = [];                  // fotos que no estan colgadas
+  let porCuerda = 0;
+  let reloj = null;
 
+  function cuantasPorCuerda() {
+    const w = cont.clientWidth || window.innerWidth;
+    if (w < 520) return 3;
+    if (w < 900) return 4;
+    if (w < 1300) return 5;
+    return 6;
+  }
+
+  function montar() {
+    const n = cuantasPorCuerda();
+    if (n === porCuerda) return;
+    porCuerda = n;
+    const fotos = mezclar(TODAS);
     cont.innerHTML = "";
-    // duplicado para scroll infinito
-    const total = imagenes;
-    [...total, ...total].forEach(src => {
-      const div = document.createElement("div");
-      div.className = "hero-polaroid";
-      if (Array.isArray(src)) {
-        div.appendChild(crearVideo(src));
-      } else {
-        const img = new Image();
-        img.src = src;
-        div.appendChild(img);
+    for (let c = 0; c < 3; c++) {
+      const cuerda = document.createElement("div");
+      cuerda.className = "cuerda";
+      cuerda.innerHTML = '<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q50 84 100 4"/></svg>';
+      for (let k = 0; k <= 2 * n; k++) {
+        if (k % 2) continue;             // una bombilla entre cada dos fotos
+        const t = k / (2 * n);
+        const b = document.createElement("span");
+        b.className = "bombilla";
+        b.style.left = (t * 100) + "%";
+        b.style.top = (4 + 160 * t * (1 - t) - 2) + "px";
+        cuerda.appendChild(b);
       }
-      cont.appendChild(div);
-    });
-
-    cont.style.animation = `${direccion === "up" ? "scrollCascadaUp" : "scrollCascadaDown"} ${total.length * SEGUNDOS_POR_FOTO}s linear infinite`;
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n;
+        const fig = document.createElement("button");
+        fig.type = "button";
+        fig.className = "colgada";
+        fig.style.setProperty("--caida", (4 * t * (1 - t)).toFixed(3));
+        fig.style.setProperty("--r", (Math.random() * 10 - 5).toFixed(1) + "deg");
+        fig.style.setProperty("--vaiven", (3 + Math.random() * 2.5).toFixed(2) + "s");
+        fig.style.setProperty("--retraso", (-Math.random() * 4).toFixed(2) + "s");
+        const img = new Image();
+        img.loading = "lazy";
+        img.alt = "";
+        img.src = fotos.pop() || TODAS[0];
+        fig.appendChild(img);
+        fig.addEventListener("click", () => verEnGrande(img.src));
+        cuerda.appendChild(fig);
+      }
+      cont.appendChild(cuerda);
+    }
+    reserva = fotos;
   }
 
-  function initLaterales() {
-    // se barajan todas juntas y cada tira coge las suyas, sin repetir entre ellas
-    vigilante.disconnect();
-    const mezcladas = mezclar(TODAS);
-    const videos = mezclar(VIDEOS);
-    const mitad = Math.ceil(videos.length / 2);
-    const lado = Math.min(FOTOS_POR_LADO - mitad, Math.floor(mezcladas.length / 2));
-    crearHeroMarquee(".hero-marquee.izquierda", intercalar(mezcladas.slice(0, lado), videos.slice(0, mitad)), "up");
-    crearHeroMarquee(".hero-marquee.derecha", intercalar(mezcladas.slice(lado, lado * 2), videos.slice(mitad)), "down");
+  function darLaVuelta() {
+    if (document.hidden || !reserva.length) return;
+    const colgadas = cont.querySelectorAll(".colgada:not(.girando)");
+    if (!colgadas.length) return;
+    const fig = colgadas[Math.floor(Math.random() * colgadas.length)];
+    const img = fig.querySelector("img");
+    const nueva = reserva.splice(Math.floor(Math.random() * reserva.length), 1)[0];
+    const precarga = new Image();
+    precarga.onload = () => {
+      fig.classList.add("girando");
+      setTimeout(() => {
+        reserva.push(img.getAttribute("src"));
+        img.src = nueva;
+        fig.classList.remove("girando");
+      }, 450);
+    };
+    precarga.src = nueva;
   }
 
-  // Cambiar aleatorio al cambiar de pestaña
-  document.querySelectorAll("nav button, nav .btn").forEach(btn => {
-    btn.addEventListener("click", initLaterales);
-  });
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initLaterales);
-  } else {
-    initLaterales();
+  // Foto en grande
+  const grande = document.createElement("div");
+  grande.className = "foto-grande";
+  grande.hidden = true;
+  grande.innerHTML = '<img alt=""><button type="button" aria-label="Cerrar">&times;</button>';
+  document.body.appendChild(grande);
+  function verEnGrande(src) {
+    grande.querySelector("img").src = src;
+    grande.hidden = false;
   }
+  grande.addEventListener("click", () => { grande.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") grande.hidden = true; });
+
+  function iniciar() {
+    montar();
+    clearInterval(reloj);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      reloj = setInterval(darLaVuelta, SEGUNDOS_CAMBIO * 1000);
+    }
+  }
+  let espera;
+  window.addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(montar, 250); });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
 })();
 
 
