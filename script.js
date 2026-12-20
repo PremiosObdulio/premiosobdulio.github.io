@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=22";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=22";
+} from "./resultados.js?v=23";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=23";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -680,15 +680,15 @@ const CATEGORIAS_VOTACION = {
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
   "Foto del año": [
-    { nombre: "La visera", foto: "fotos/opciones/foto-1.jpg", forma: 0.740 },
-    { nombre: "Siesta en el coche", foto: "fotos/opciones/foto-2.jpg", forma: 0.747 },
-    { nombre: "La toalla del hotel", foto: "fotos/opciones/foto-3.jpg", forma: 0.743 },
-    { nombre: "Doble luna", foto: "fotos/opciones/foto-4.jpg", forma: 1.193 },
-    { nombre: "La salchicha", foto: "fotos/opciones/foto-5.jpg", forma: 0.561 },
-    { nombre: "Las Shrek", foto: "fotos/opciones/foto-6.jpg", forma: 0.738 },
-    { nombre: "El fichaje", foto: "fotos/opciones/foto-7.jpg", forma: 0.747 },
-    { nombre: "El tanga", foto: "fotos/opciones/foto-8.jpg", forma: 0.753 },
-    { nombre: "Caída de la silla", foto: "fotos/opciones/foto-9.jpg", forma: 0.745 },
+    { nombre: "Claudia y su flequillo", foto: "fotos/opciones/foto-1.jpg", forma: 0.740 },
+    { nombre: "Fiesta dura en el coche de Simba", foto: "fotos/opciones/foto-2.jpg", forma: 0.747 },
+    { nombre: "Marta y su culo", foto: "fotos/opciones/foto-3.jpg", forma: 0.743 },
+    { nombre: "MÃ¡s culos", foto: "fotos/opciones/foto-4.jpg", forma: 1.193 },
+    { nombre: "Lo que le gusta a la Luci", foto: "fotos/opciones/foto-5.jpg", forma: 0.561 },
+    { nombre: "Â¿QuiÃ©nes son estos?", foto: "fotos/opciones/foto-6.jpg", forma: 0.738 },
+    { nombre: "Ana y su amante", foto: "fotos/opciones/foto-7.jpg", forma: 0.747 },
+    { nombre: "Otro culo", foto: "fotos/opciones/foto-8.jpg", forma: 0.753 },
+    { nombre: "Luci y su caÃ­da", foto: "fotos/opciones/foto-9.jpg", forma: 0.745 },
   ],
 };
 
