@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=18";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=18";
+} from "./resultados.js?v=19";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=19";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -626,7 +626,7 @@ window.cargarTuVotacion = cargarTuVotacion;
 const DEFAULT_PLACA = "fotos/logo-obdulio.svg";
 
 const categoryImages = {
-  "Borracha del año": "fotos/categorias/borracha.svg",
+  "Borracha del año": "fotos/categorias/borracha.webp",
   "Fail del año": "fotos/categorias/fail.webp",
   "MVP del año": "fotos/categorias/mvp.webp",
   "Fiesta del año": "fotos/categorias/fiesta.webp",
