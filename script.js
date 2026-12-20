@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=7";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=7";
+} from "./resultados.js?v=8";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=8";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -29,7 +29,7 @@ async function pedirALaHoja(accion, datos = {}) {
    COLLAGE LOGIN
 ============================ */
 (function () {
-  const IMAGES = Array.from({ length: 73 }, (_, i) => `fotos/tiras/${i + 1}.jpg`);   // fotos del mural del login (se eligen 12 al azar)
+  const IMAGES = Array.from({ length: 73 }, (_, i) => `fotos/tiras/${i + 1}.jpg`);   // fotos del mural del login (se eligen 35 al azar)
 
   const cont = document.getElementById('loginCollage');
   if (!cont) return;
@@ -41,7 +41,7 @@ async function pedirALaHoja(accion, datos = {}) {
   }
 
   // Crear figuras
-  IMAGES.slice(0, 12).forEach(src => {
+  IMAGES.slice(0, 35).forEach(src => {
     const fig = document.createElement('figure');
     fig.className = 'tile';
     const rot = (Math.random() * 6 - 3).toFixed(1);

@@ -83,10 +83,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .login-media { position: absolute; inset: 0; }
 
 /* Si hay fotos, salen como polaroids sueltas alrededor de la invitación */
-#loginCollage { position: absolute; inset: -6%; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 4vw; padding: 4vw; opacity: .55; }
-#loginCollage .tile { margin: 0; padding: 8px 8px 24px; background: var(--papel); box-shadow: 0 16px 30px -10px rgba(0, 0, 0, .6); rotate: calc(var(--r, 0deg) * 3); }
+#loginCollage { position: absolute; inset: -3%; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(5, 1fr); gap: 1.4vw; padding: 1.4vw; opacity: .6; overflow: hidden; }
+#loginCollage .tile { margin: 0; padding: 5px 5px 14px; min-height: 0; background: var(--papel); box-shadow: 0 16px 30px -10px rgba(0, 0, 0, .6); rotate: calc(var(--r, 0deg) * 1.5); }
 #loginCollage .crop { height: 100%; overflow: hidden; }
-#loginCollage img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.4); }
+#loginCollage img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: sepia(.4); }
 
 .invitacion {
   position: relative;
@@ -580,3 +580,5 @@ body:has(#login[style*="block"]) footer { display: none; }
 @media (max-width: 640px) { .mascota-asoma { --ancho: 92px; } }
 @media (prefers-reduced-motion: reduce) { .mascota-asoma, .login-mascota, .mascota-sobre { animation: none; } }
 .escenario .tablas { z-index: 0; }
+@media (max-width: 960px) { #loginCollage { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(7, 1fr); gap: 2vw; padding: 2vw; } }
+@media (max-width: 640px) { #loginCollage { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(8, 1fr); } }
