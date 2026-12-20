@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=37";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=37";
+} from "./resultados.js?v=38";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=38";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -682,11 +682,12 @@ const CATEGORIAS_VOTACION = {
   "Lío del año": [
     { nombre: "Calamardo y Laura More", foto: "fotos/opciones/lio-1.jpg", forma: 0.843 },
     { nombre: "Mario Porras y Claudia", foto: "fotos/opciones/lio-2.jpg", forma: 0.927 },
-    { nombre: "Huevos Becerra y Ana", foto: "fotos/opciones/lio-3.jpg", forma: 0.927 },
-    { nombre: "José Antonio hijo Inma y Ana", foto: "fotos/opciones/lio-4.jpg", forma: 1.002 },
-    { nombre: "Jaime y Laura Dueñas en secreto", foto: "fotos/opciones/lio-5.jpg", forma: 1.004 },
-    { nombre: "Chinchilla y Laura Moreno", foto: "fotos/opciones/lio-6.jpg", forma: 1.038 },
-    { nombre: "Isi y Marta", foto: "fotos/opciones/lio-7.jpg", forma: 1.004 },
+    { nombre: "Huevos Becerra y Ana", foto: "fotos/opciones/lio-8.jpg", forma: 0.827 },
+    { nombre: "José Antonio hijo Inma y Ana", foto: "fotos/opciones/lio-3.jpg", forma: 0.927 },
+    { nombre: "Jaime y Laura Dueñas en secreto", foto: "fotos/opciones/lio-4.jpg", forma: 1.002 },
+    { nombre: "Chinchilla y Laura Moreno", foto: "fotos/opciones/lio-5.jpg", forma: 1.004 },
+    { nombre: "Isi y Marta", foto: "fotos/opciones/lio-6.jpg", forma: 1.038 },
+    { nombre: "Gon y Laura Dueñas", foto: "fotos/opciones/lio-7.jpg", forma: 1.004 },
   ],
   "Pareja del año": [
     { nombre: "Pareja 1", foto: "fotos/opciones/pareja-1.jpg", forma: 0.689 },
