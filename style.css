@@ -557,13 +557,24 @@ body:has(#login[style*="block"]) footer { display: none; }
 .nominado .nombre-real { display: block; margin-top: 1px; font: 700 .68rem/1.2 var(--texto); letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
 
 /* ===== La mascota ===== */
-.mascota { position: relative; margin: 0 0 4px; display: grid; justify-items: center; animation: mascota-risa 3.2s ease-in-out infinite; }
-.mascota img { width: clamp(110px, 14vw, 160px); aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 50%;
-  border: 4px solid #e8c36a; outline: 2px solid var(--marfil); outline-offset: 4px;
-  box-shadow: 0 0 0 10px rgba(232, 195, 106, .18), 0 0 60px rgba(255, 210, 120, .45), 0 18px 40px rgba(0,0,0,.45); }
-.mascota figcaption { margin-top: -14px; position: relative; padding: 5px 16px; background: var(--oro); color: var(--marfil);
-  font: 700 .72rem/1 "DM Sans", sans-serif; letter-spacing: .22em; text-transform: uppercase; border: 1px solid #e8c36a; }
-.login-mascota { display: block; width: 84px; height: 84px; margin: -4px auto 10px; object-fit: cover; object-position: 50% 30%;
-  border-radius: 50%; border: 3px solid #c9a24f; box-shadow: 0 0 0 5px var(--papel), 0 0 0 6px var(--oro); animation: mascota-risa 3.2s ease-in-out infinite; }
-@keyframes mascota-risa { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-6px); } }
-@media (prefers-reduced-motion: reduce) { .mascota, .login-mascota { animation: none; } }
+/* Se asoma por el telón izquierdo cuando se abre */
+.mascota-asoma {
+  --ancho: clamp(130px, 18vw, 250px);
+  position: absolute; z-index: 3; bottom: 0;
+  left: calc(8.3% - var(--ancho) * .24);
+  width: var(--ancho); height: auto;
+  filter: drop-shadow(8px 10px 18px rgba(0, 0, 0, .5));
+  transform-origin: 20% 100%;
+  animation: asomarse 1s 1.6s cubic-bezier(.3, 1.4, .5, 1) both, cotillear 4s 2.6s ease-in-out infinite;
+}
+@keyframes asomarse { from { transform: translateX(-70%); opacity: 0; } }
+@keyframes cotillear { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(3deg); } }
+.login-mascota { display: block; width: 120px; height: auto; margin: -8px auto 6px;
+  filter: drop-shadow(0 8px 12px rgba(75, 12, 26, .3)); transform-origin: 50% 100%; animation: reirse 2.6s ease-in-out infinite; }
+.mascota-sobre { width: clamp(120px, 14vw, 170px); height: auto; margin-bottom: -6px;
+  filter: drop-shadow(0 12px 16px rgba(75, 12, 26, .28)); transform-origin: 50% 100%; animation: reirse 3s ease-in-out infinite; }
+@keyframes reirse { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-4px); } }
+@media (max-width: 960px) { .mascota-asoma { left: calc(4.9% - var(--ancho) * .24); } }
+@media (max-width: 640px) { .mascota-asoma { --ancho: 100px; } }
+.mascota-asoma { -webkit-mask-image: linear-gradient(transparent, #000 7%); mask-image: linear-gradient(transparent, #000 7%); }
+@media (prefers-reduced-motion: reduce) { .mascota-asoma, .login-mascota, .mascota-sobre { animation: none; } }
