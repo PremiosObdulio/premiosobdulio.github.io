@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=9";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=9";
+} from "./resultados.js?v=10";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=10";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -388,7 +388,8 @@ window.closeVideoLightboxHard = function () {
 (function () {
   const TOTAL_FOTOS = 73;            // fotos/tiras/1.jpg ... 73.jpg
   const QUITADAS = [];               // numeros que no deben salir, ej: [12, 57]
-  const SEGUNDOS_CAMBIO = 2.6;       // cada cuanto se da la vuelta una foto
+  const SEGUNDOS_CAMBIO = 1.8;       // cada cuanto se cambian fotos
+  const FOTOS_A_LA_VEZ = 2;          // cuantas fotos se cambian cada vez
 
   const TODAS = Array.from({ length: TOTAL_FOTOS }, (_, i) => i + 1)
     .filter(n => !QUITADAS.includes(n))
@@ -459,23 +460,33 @@ window.closeVideoLightboxHard = function () {
     reserva = fotos;
   }
 
-  function darLaVuelta() {
-    if (document.hidden || !reserva.length) return;
-    const colgadas = cont.querySelectorAll(".colgada:not(.girando)");
-    if (!colgadas.length) return;
-    const fig = colgadas[Math.floor(Math.random() * colgadas.length)];
+  // Una foto vieja se cae de la cuerda y se cuelga otra nueva.
+  // Las nuevas salen por turnos (la que lleva mas tiempo sin salir), asi pasan todas.
+  function cambiarUna() {
+    if (!reserva.length) return;
+    const libres = [...cont.querySelectorAll(".colgada:not(.cae):not(.cuelga)")];
+    if (!libres.length) return;
+    const fig = libres[Math.floor(Math.random() * libres.length)];
     const img = fig.querySelector("img");
-    const nueva = reserva.splice(Math.floor(Math.random() * reserva.length), 1)[0];
+    const nueva = reserva.shift();
     const precarga = new Image();
-    precarga.onload = () => {
-      fig.classList.add("girando");
+    precarga.onload = precarga.onerror = () => {
+      fig.classList.add("cae");
       setTimeout(() => {
         reserva.push(img.getAttribute("src"));
         img.src = nueva;
-        fig.classList.remove("girando");
-      }, 450);
+        fig.style.setProperty("--r", (Math.random() * 10 - 5).toFixed(1) + "deg");
+        fig.classList.remove("cae");
+        fig.classList.add("cuelga");
+        setTimeout(() => fig.classList.remove("cuelga"), 700);
+      }, 650);
     };
     precarga.src = nueva;
+  }
+
+  function darLaVuelta() {
+    if (document.hidden) return;
+    for (let i = 0; i < FOTOS_A_LA_VEZ; i++) setTimeout(cambiarUna, i * 350);
   }
 
   // Foto en grande
