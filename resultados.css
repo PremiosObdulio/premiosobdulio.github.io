@@ -1,0 +1,84 @@
+/* ---------- Panel de resultados (administradores) ---------- */
+.res-resumen { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; padding: 24px clamp(20px, 3vw, 40px); background: var(--oro); color: var(--negro); }
+.res-resumen strong { font: 400 clamp(2.4rem, 5vw, 4.2rem)/1.1 var(--titular); }
+.res-resumen p { max-width: 34em; font-size: 1.15rem; font-weight: 600; }
+.res-aviso { padding: 14px 20px; border: 2px dashed var(--oro); font-weight: 700; }
+.res-pendiente { display: grid; justify-items: start; gap: 24px; padding: clamp(20px, 3vw, 40px); background: var(--carbon); }
+.res-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.res-pendiente p { max-width: 34em; font-size: 1.15rem; }
+
+.res-pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.res-pestanas button { padding: 12px 20px; border: 2px solid var(--linea); background: none; font-weight: 700; }
+.res-pestanas button:hover { border-color: var(--oro); }
+.res-pestanas button[aria-pressed="true"] { border-color: var(--marfil); background: var(--marfil); color: var(--negro); }
+
+.res-categorias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.res-categorias > .vacio { grid-column: 1 / -1; margin: 0; }
+.res-categoria { background: var(--carbon); }
+.res-categoria header { display: flex; align-items: center; gap: 18px; padding: 16px 20px; }
+.res-categoria header img { width: 64px; height: 64px; object-fit: cover; }
+#tabla-resultados .res-categoria h3 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+#tabla-resultados ol { list-style: none; margin: 0; padding: 0; }
+#tabla-resultados .res-fila {
+  display: grid;
+  grid-template-columns: 2.1em auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border: 0;
+  border-top: 1px solid var(--linea);
+}
+.res-puesto { font: 400 1.6rem/1 var(--titular); color: var(--apagado); }
+.res-foto { flex: none; display: grid; place-items: center; width: 48px; height: 48px; object-fit: cover; border-radius: 50%; background: var(--linea); font: 400 1.3rem/1 var(--titular); }
+.res-datos { display: grid; }
+.res-datos strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+.res-datos span { font-size: .92rem; line-height: 1.4; color: var(--apagado); }
+.res-datos em { justify-self: start; padding: 1px 8px; background: var(--negro); color: var(--oro-claro); font-size: .8rem; font-style: normal; font-weight: 700; }
+.res-votos { font-weight: 800; white-space: nowrap; }
+#tabla-resultados .res-fila.puesto-1 { padding-block: 18px; border-top: 0; background: var(--oro); color: var(--negro); }
+#tabla-resultados .res-fila.puesto-1 + .puesto-1 { border-top: 2px solid var(--negro); }
+.puesto-1 .res-puesto { font-size: 2.3rem; }
+.puesto-1 .res-puesto, .puesto-1 .res-datos span { color: var(--negro); }
+.puesto-1 .res-foto { width: 68px; height: 68px; border: 3px solid var(--negro); background: var(--oro-claro); }
+.puesto-1 .res-datos strong { font: 400 1.7rem/1.2 var(--titular); }
+.puesto-2 .res-puesto { color: var(--marfil); }
+.puesto-3 .res-puesto { color: #cf8a52; }
+.res-categoria summary { padding: 12px 20px; border-top: 1px solid var(--linea); font-weight: 700; color: var(--oro); cursor: pointer; }
+
+.res-personas { display: grid; gap: 8px; }
+.res-persona { background: var(--carbon); }
+.res-persona summary { display: flex; align-items: center; gap: 16px; padding: 12px 20px; list-style: none; cursor: pointer; }
+.res-persona summary::-webkit-details-marker { display: none; }
+.res-persona summary::after { content: "+"; font: 400 1.8rem/1 var(--titular); color: var(--oro); }
+.res-persona[open] summary::after { content: "–"; }
+.res-persona summary strong { font-size: 1.2rem; }
+.res-persona summary span { margin-left: auto; color: var(--apagado); }
+#tabla-resultados .res-persona ul { columns: 2; column-gap: 40px; padding: 4px 20px 20px; }
+#tabla-resultados .res-persona li { display: flex; justify-content: space-between; gap: 16px; break-inside: avoid; }
+.res-persona li span { color: var(--apagado); }
+.res-persona li strong { text-align: right; overflow-wrap: anywhere; }
+
+@media (max-width: 960px) { .res-categorias { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  #tabla-resultados .res-fila { grid-template-columns: 1.7em auto minmax(0, 1fr); gap: 10px; padding-inline: 14px; }
+  .res-votos { grid-column: 3; }
+  #tabla-resultados .res-persona ul { columns: 1; padding-inline: 14px; }
+}
+
+
+/* ============================================
+   OBDULIO & FRIENDS: resultados en granate y crema
+============================================ */
+.res-resumen { border-radius: 6px; color: var(--marfil); }
+.res-resumen strong { font-weight: 900; }
+.res-pendiente, .res-categoria, .res-persona { border-radius: 6px; background: var(--papel); box-shadow: var(--sombra); overflow: hidden; }
+.res-pestanas button { border-radius: 999px; }
+.res-pestanas button[aria-pressed="true"] { border-color: var(--negro); background: var(--negro); color: var(--marfil); }
+#tabla-resultados .res-fila.puesto-1 { color: var(--marfil); }
+.puesto-1 .res-puesto, .puesto-1 .res-datos span { color: var(--marfil); }
+.puesto-1 .res-foto { border-color: var(--marfil); background: var(--oro-claro); color: var(--oro); }
+.puesto-2 .res-puesto { color: var(--negro); }
+.puesto-3 .res-puesto { color: #a0522d; }
+.res-puesto, .puesto-1 .res-datos strong { font-weight: 900; }
+.res-datos em { background: var(--oro-claro); color: var(--oro); }
+.puesto-1 .res-datos em { background: var(--marfil); }

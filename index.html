@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Premios Obdulio &amp; friends</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#7a1f2e">
+  <link rel="icon" href="fotos/logo-obdulio.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="resultados.css?v=1">
+  <link rel="stylesheet" href="votar.css?v=1">
+</head>
+<body>
+
+  <!-- ===== LOGIN ===== -->
+  <section id="login" class="seccion" style="display:block;">
+    <div class="login-wrap">
+      <div class="login-media">
+        <div class="mural" aria-hidden="true">
+          <div><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span></div>
+          <div><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span></div>
+          <div><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span></div>
+          <div><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span></div>
+          <div><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span></div>
+          <div><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span></div>
+          <div><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span></div>
+          <div><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span><span>Obdulio <i>&amp;</i> friends</span></div>
+        </div>
+        <div class="amp-gigante" aria-hidden="true">&amp;</div>
+        <div id="loginCollage"></div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-marca">
+          <span class="login-premios">Los premios</span>
+          <span class="login-obdulio">Obdulio</span>
+          <span class="login-friends"><i>&amp;</i> friends</span>
+        </div>
+
+        <form class="login-form" id="loginForm">
+          <div id="loginElegir">
+            <h2 class="login-pregunta">&iquest;Qui&eacute;n eres?</h2>
+            <div class="caras" id="loginCaras"></div>
+          </div>
+
+          <div id="loginClave" class="login-clave" hidden>
+            <div class="elegido">
+              <img id="elegidoFoto" src="data:," alt="">
+              <div>
+                <p class="login-pregunta" id="elegidoNombre"></p>
+                <button type="button" id="loginCambiar" class="enlace">No soy yo</button>
+              </div>
+            </div>
+            <input id="loginUser" type="text" autocomplete="username" tabindex="-1" aria-hidden="true" readonly hidden>
+            <div class="field">
+              <label for="loginPass">Tu contrase&ntilde;a</label>
+              <div class="campo-clave">
+                <input id="loginPass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+                <button type="button" id="loginVer" class="enlace">Ver</button>
+              </div>
+            </div>
+            <p id="loginError" class="login-error" role="alert" style="display:none;">Esa no es tu contrase&ntilde;a. Prueba otra vez.</p>
+            <button id="btnLogin" type="submit" class="btn-login">Entrar a la gala</button>
+          </div>
+        </form>
+
+        <p class="login-pie">Solo con invitaci&oacute;n</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APP (oculta hasta iniciar sesión) ===== -->
+  <div id="appContent" style="display:none;">
+    <nav class="top" aria-label="Principal">
+      <button class="logo" type="button" onclick="mostrarSeccion('inicio')" aria-label="Premios Obdulio &amp; friends, ir a inicio">
+        <span class="marca" aria-hidden="true">Obdulio<i>&amp;</i><small>friends</small></span>
+      </button>
+
+      <div class="nav-actions" id="menu">
+        <button type="button" data-ir="inicio" onclick="mostrarSeccion('inicio')">Inicio</button>
+        <button type="button" data-ir="participantes" onclick="mostrarSeccion('participantes')">Participantes</button>
+        <button type="button" data-ir="categorias" onclick="mostrarSeccion('categorias')">Categorías</button>
+        <button type="button" data-ir="tu-votacion" onclick="mostrarSeccion('tu-votacion')">Tu votación</button>
+        <button type="button" data-ir="resultados" id="btnResultados" onclick="mostrarSeccion('resultados')" hidden>Resultados</button>
+        <button type="button" data-ir="votacion" class="nav-votar" onclick="mostrarSeccion('votacion')">Votar</button>
+      </div>
+
+      <button id="perfilUsuario" class="perfil-usuario" type="button" title="Cerrar sesión" style="display:none;">
+        <span id="nombreUsuario"></span>
+        <img id="avatarUsuario" src="" alt="">
+      </button>
+
+      <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    </nav>
+
+    <header class="hero seccion" id="inicio">
+      <div class="amp-fondo" aria-hidden="true">&amp;</div>
+      <div class="hero-inner">
+        <p class="hero-eyebrow"><span>Gala de fin de a&ntilde;o</span></p>
+        <h1 class="hero-titulo">
+          <span class="hero-premios">Los premios</span>
+          <span class="hero-obdulio">Obdulio</span>
+          <span class="hero-friends"><i>&amp;</i> friends</span>
+        </h1>
+
+        <!-- Sello de lacre que gira -->
+        <svg class="sello" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="circulo" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+          <circle cx="100" cy="100" r="98" class="sello-borde"/>
+          <circle cx="100" cy="100" r="58" class="sello-centro"/>
+          <g class="sello-texto"><text><textPath href="#circulo" textLength="458" lengthAdjust="spacing">PREMIOS OBDULIO &amp; FRIENDS &#183; GALA &#183; </textPath></text></g>
+          <text x="100" y="128" text-anchor="middle" class="sello-amp">&amp;</text>
+        </svg>
+
+        <div class="hero-pie">
+          <p class="subtitle">Un a&ntilde;o entero de an&eacute;cdotas, liadas y noches que no se cuentan. Ahora toca repartir los premios, y el jurado sois vosotros.</p>
+          <div class="cta">
+            <button class="btn gold" type="button" onclick="mostrarSeccion('votacion')">Votar ahora</button>
+            <button class="btn" type="button" onclick="mostrarSeccion('categorias')">Ver categor&iacute;as</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tiras de fotos: las rellena script.js. Sin fotos, sale la cinta -->
+      <div class="tiras" aria-hidden="true">
+        <div class="cinta"><div><span>Obdulio <i>&amp;</i> friends</span><b>&#10022;</b><span>Gala de fin de a&ntilde;o</span><b>&#10022;</b><span>Obdulio <i>&amp;</i> friends</span><b>&#10022;</b><span>Gala de fin de a&ntilde;o</span><b>&#10022;</b><span>Obdulio <i>&amp;</i> friends</span><b>&#10022;</b><span>Gala de fin de a&ntilde;o</span><b>&#10022;</b><span>Obdulio <i>&amp;</i> friends</span><b>&#10022;</b><span>Gala de fin de a&ntilde;o</span><b>&#10022;</b></div></div>
+        <div class="hero-marquee izquierda"><div class="hero-stage"></div></div>
+        <div class="hero-marquee derecha"><div class="hero-stage"></div></div>
+      </div>
+
+      <div class="accesos">
+        <button type="button" class="acceso acceso-grande" onclick="mostrarSeccion('categorias')">
+          <span class="acceso-num">I.</span>
+          <span class="acceso-titulo">Las categor&iacute;as</span>
+          <span class="acceso-texto">Todos los premios que se reparten en la gala, uno por uno.</span>
+        </button>
+        <button type="button" class="acceso acceso-tinta" onclick="mostrarSeccion('participantes')">
+          <span class="acceso-num">II.</span>
+          <span class="acceso-titulo">Los participantes</span>
+          <span class="acceso-texto"><b data-contar="participante"></b> candidatos a llev&aacute;rselo todo. O nada.</span>
+        </button>
+        <button type="button" class="acceso acceso-oro" onclick="mostrarSeccion('tu-votacion')">
+          <span class="acceso-num">III.</span>
+          <span class="acceso-titulo">Tu votaci&oacute;n</span>
+          <span class="acceso-texto">Repasa tu papeleta antes de la gala.</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- ===== PARTICIPANTES ===== -->
+    <section id="participantes" class="seccion">
+      <div class="cabecera">
+        <h2>Participantes</h2>
+        <p>Toca a cualquiera para leer su ficha. Nadie sale bien parado.</p>
+      </div>
+      <div class="grid-participantes"></div>
+      <p class="vacio">Los nominados est&aacute;n de camino. Muy pronto, aqu&iacute; sus caras y sus fichas.</p>
+    </section>
+
+    <!-- ===== TU VOTACIÓN ===== -->
+    <section id="tu-votacion" class="seccion" style="display:none;">
+      <div class="cabecera">
+        <h2>Tu votaci&oacute;n</h2>
+        <p id="tuVotacion-subtitle"></p>
+      </div>
+
+      <div id="tuVotacion-contenido" class="paneles">
+        <div class="panel">
+          <h3>Tus votos</h3>
+          <div id="tuVotacion-simple"></div>
+        </div>
+      </div>
+
+      <div id="tuVotacion-empty" class="vacio" style="display:none;">
+        A&uacute;n no has votado en ninguna categor&iacute;a.
+      </div>
+
+      <div class="acciones">
+        <button class="btn gold" type="button" onclick="mostrarSeccion('votacion')">Ir a votar</button>
+        <button class="btn" type="button" id="tuVotacion-refresh">Actualizar</button>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORÍAS ===== -->
+    <section id="categorias" class="seccion">
+      <div class="cabecera">
+        <h2>Categor&iacute;as</h2>
+        <label class="buscador">
+          <span>Buscar categor&iacute;a</span>
+          <input id="buscarCategoria" type="search" placeholder="Fail, fiesta, MVP…">
+        </label>
+      </div>
+      <div class="grid-categorias" id="gridCategorias"></div>
+      <p id="categoriasVacias" class="vacio" hidden>Todav&iacute;a no hay categor&iacute;as. Muy pronto las ver&aacute;s aqu&iacute;.</p>
+      <p id="sinCategorias" class="vacio" hidden>No hay ninguna categor&iacute;a con ese nombre.</p>
+    </section>
+
+    <!-- ===== VOTACIÓN ===== -->
+    <section id="votacion" class="seccion">
+      <h2 class="solo-lectores">Vota</h2>
+      <div class="contenido-votacion">
+        <div class="tira-pasos" id="tiraPasos" role="group" aria-label="Ir a una categor&iacute;a"></div>
+        <div id="votacionWrapper"></div>
+        <p id="votacionVacia" class="vacio" hidden>Todav&iacute;a no hay nominados. En cuanto est&eacute;n elegidos, podr&aacute;s votar aqu&iacute;.</p>
+        <div class="barra-voto">
+          <button id="pasoAtras" class="btn" type="button">Atr&aacute;s</button>
+          <div class="progreso">
+            <span id="progresoTexto" aria-live="polite"></span>
+            <div class="progreso-pista"><div id="progresoBarra"></div></div>
+          </div>
+          <button id="pasoSiguiente" class="btn" type="button">Siguiente</button>
+          <button id="enviarVotacion" class="btn gold" type="button">Enviar votaci&oacute;n</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESULTADOS (solo organizadores) ===== -->
+    <section id="resultados" class="seccion" style="display:none;">
+      <div class="cabecera">
+        <h2>Resultados</h2>
+        <p>Solo lo ven los organizadores. Ni una palabra hasta la gala.</p>
+      </div>
+      <div id="tabla-resultados"></div>
+      <div class="acciones" id="resultados-acciones" hidden>
+        <button id="actualizarResultados" class="btn gold" type="button">Actualizar</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="marca" aria-hidden="true">Obdulio<i>&amp;</i><small>friends</small></span>
+    <p>© Premios Obdulio &amp; friends. Hecho por Manrique Infiel.</p>
+  </footer>
+
+  <!-- ===== VENTANAS ===== -->
+  <div id="modalParticipante" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalNombre">
+    <div class="modal-contenido">
+      <button class="cerrar" type="button" aria-label="Cerrar">&times;</button>
+      <img id="modalImagen" src="" alt="">
+      <div class="modal-texto">
+        <h3 id="modalNombre"></h3>
+        <p id="modalDescripcion"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalCategoria" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalNombreCategoria">
+    <div class="modal-contenido">
+      <button class="cerrar" type="button" aria-label="Cerrar">&times;</button>
+      <img id="modalImagenCategoria" src="" alt="">
+      <div class="modal-texto">
+        <h3 id="modalNombreCategoria"></h3>
+        <p id="modalDescripcionCategoria"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="videoLightbox" class="video-modal" hidden
+       onclick="if (event.target === this) window.closeVideoLightboxHard()">
+    <div class="video-modal__inner" onclick="event.stopPropagation()">
+      <button class="video-modal__close" aria-label="Cerrar" type="button"
+              onclick="window.closeVideoLightboxHard()">&times;</button>
+      <video id="lightboxVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <div id="imageLightbox" class="image-modal" hidden>
+    <div class="image-modal__inner">
+      <button class="image-modal__close" aria-label="Cerrar" type="button">&times;</button>
+      <img id="lightboxImage" alt="">
+    </div>
+  </div>
+
+  <!-- script.js: login y votos · ui.js: solo detalles visuales -->
+  <script type="module" src="script.js?v=1"></script>
+  <script type="module" src="ui.js?v=1"></script>
+</body>
+</html>

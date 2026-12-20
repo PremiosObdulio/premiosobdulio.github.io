@@ -1,0 +1,284 @@
+/* ============================================
+   VOTAR: una categoría por pantalla
+============================================ */
+main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-bottom: 14px; overflow-x: clip; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Tira de arriba ---------- */
+.tira-pasos { position: relative; display: flex; gap: 10px; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+.tira-pasos::-webkit-scrollbar { display: none; }
+.tira-pasos button { flex: none; width: 50px; height: 50px; padding: 0; border: 3px solid transparent; border-radius: 50%; background: none; transition: transform .25s var(--suave); }
+.tira-pasos button:first-child { margin-left: auto; }
+.tira-pasos button:last-child { margin-right: auto; }
+.tira-pasos img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; opacity: .45; }
+.tira-pasos .votada { border-color: var(--oro); }
+.tira-pasos .votada img, .tira-pasos [aria-current] img { opacity: 1; }
+.tira-pasos [aria-current] { border-color: var(--marfil); transform: scale(1.12); }
+
+.tira-pasos button { display: flex; overflow: hidden; }
+.tira-pasos img + img, .tira-pasos img:has(+ img) { flex: 1; width: 50%; min-width: 0; border-radius: 0; }
+
+/* ---------- Pantalla de una categoría ---------- */
+.paso { display: none; margin-top: 12px; background: var(--fondo); color: var(--negro); }
+.paso.oscuro { color: var(--marfil); }
+.paso.activo {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
+  min-height: clamp(340px, calc(100svh - var(--nav) - 188px), 660px);
+  animation: entra-paso .4s var(--suave);
+}
+@keyframes entra-paso { from { opacity: 0; transform: translateX(46px); } }
+.paso-dibujo { width: 100%; height: 100%; min-height: 0; object-fit: cover; contain: size; }
+.paso-lado { display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 3.4svh, 38px); padding: clamp(14px, 3.4svh, 44px) clamp(20px, 3vw, 44px); }
+.paso-titulo h3 { font: 400 clamp(2rem, min(4.6vw, 8.4svh), 4.4rem)/1.08 var(--titular); outline: 0; }
+.paso-titulo p { margin-top: 6px; font-size: clamp(1.05rem, 1.6vw, 1.4rem); font-weight: 600; }
+
+/* ---------- Las 10 caras ---------- */
+.grid-nominados.personas { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 2vh, 22px) clamp(8px, 1.4vw, 20px); }
+.personas .nominado,
+.personas .nominado:hover,
+.personas .nominado.selected,
+.grid-nominados.personas.cerrada .nominado { align-items: center; background: none; color: inherit; box-shadow: none; }
+.personas .nominado picture { width: min(100%, 132px, 14svh); }
+.personas .nominado img { aspect-ratio: 1; border-radius: 50%; border: 4px solid transparent; background: none; transition: transform .25s var(--suave), border-color .15s; }
+.personas .nominado > span { flex: none; padding: 6px 0 0; text-align: center; font-size: 1.05rem; overflow-wrap: normal; }
+@media (hover: hover) { .grid-nominados.personas:not(.cerrada) .nominado:hover img { transform: scale(1.07); border-color: currentColor; } }
+.personas .nominado:focus-visible { outline-color: currentColor; }
+.personas.completa .nominado:not(.selected) { opacity: .35; }
+.personas .nominado.selected img { border-color: var(--rojo-moo); transform: scale(1.07); }
+.personas .nominado.selected::before { content: "✓"; display: grid; place-items: center; top: -2px; left: calc(50% + min(50%, 66px, 7svh) - 32px); width: 36px; height: 36px; background: var(--rojo-moo); color: #fff; font-size: 1.2rem; font-weight: 800; }
+.paso { --rojo-moo: #c93c24; }
+
+/* ---------- Papeleta ---------- */
+.papeleta.activo { display: block; min-height: 0; padding: clamp(18px, 3vw, 44px); background: var(--marfil); }
+.papeleta-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+.papeleta-fila { display: flex; align-items: center; gap: 14px; padding: 8px; border: 2px solid var(--negro); background: #fff; color: var(--negro); text-align: left; }
+.papeleta-fila:hover { background: var(--oro-claro); }
+.papeleta-fila:focus-visible { outline-color: var(--negro); }
+.papeleta-fila img { flex: none; width: 56px; height: 56px; object-fit: cover; }
+.papeleta-fila > span { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.papeleta-fila small { font-size: .88rem; }
+.papeleta-fila strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+.papeleta-fila .papeleta-cara { border-radius: 50%; }
+.papeleta-fila.falta { border-style: dashed; background: none; }
+
+/* ---------- Barra de abajo ---------- */
+#votacion .barra-voto { bottom: 10px; margin-top: 12px; padding: 10px; background: #2a2518; color: var(--marfil); }
+#votacion .barra-voto .btn { padding: 11px 24px; white-space: nowrap; }
+#votacion .progreso-pista { margin-top: 4px; background: #5a4f33; }
+#votacion #progresoBarra { background: var(--oro); }
+#votacion .barra-voto #pasoSiguiente { background: var(--marfil); color: var(--negro); }
+
+@media (max-width: 960px) {
+  .papeleta-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  main > #votacion { padding: calc(var(--nav) + 8px) 12px 12px; }
+  .tira-pasos { gap: 8px; margin-inline: -12px; padding-inline: 14px; }
+  .tira-pasos button { width: 46px; height: 46px; }
+  .paso { margin-top: 8px; }
+  .paso.activo { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
+  .paso-dibujo { height: clamp(90px, calc(100svh - 666px), 240px); object-position: 50% 38%; contain: none; }
+  .paso-lado { justify-content: flex-start; gap: 12px; padding: 10px 10px 14px; }
+  .paso-titulo { text-align: center; }
+  .paso-titulo p { margin-top: 2px; }
+
+  /* 3 + 4 + 3 */
+  .grid-nominados.personas { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px 0; }
+  .personas .nominado { grid-column: span 2; }
+  .personas .nominado:nth-child(1), .personas .nominado:nth-child(8) { grid-column: 2 / span 2; }
+  .personas .nominado picture { width: min(84%, 92px); }
+  .personas .nominado > span { padding-top: 3px; font-size: .95rem; }
+  .personas .nominado.selected::before { left: calc(50% + min(42%, 46px) - 22px); width: 28px; height: 28px; font-size: 1rem; }
+
+  .papeleta-lista { grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
+  .papeleta-fila { padding: 6px; }
+  .papeleta-fila img { width: 46px; height: 46px; }
+  #votacion .barra-voto { bottom: 8px; margin-top: 8px; padding: 8px; gap: 10px; }
+  #votacion .barra-voto .btn { flex: none; padding: 10px 16px; }
+  #votacion .progreso { text-align: center; }
+}
+
+/* Móviles con poca altura (o con las barras del navegador): dibujo pequeño junto al título */
+@media (max-width: 760px) and (max-height: 739px) {
+  .tira-pasos button { width: 40px; height: 40px; }
+  .paso.activo:not(.papeleta) { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; }
+  .paso-dibujo { height: 96px; }
+  .paso-lado { display: contents; }
+  .paso:not(.papeleta) .paso-titulo { padding: 8px 12px; text-align: left; }
+  .paso:not(.papeleta) .paso-titulo h3 { font-size: clamp(1.5rem, 7.4vw, 2rem); }
+  .paso:not(.papeleta) .paso-titulo p { font-size: 1rem; line-height: 1.3; }
+  .paso .grid-nominados { grid-column: 1 / -1; padding: 10px 8px 12px; }
+  .grid-nominados.personas { row-gap: 6px; }
+  .personas .nominado picture { width: min(84%, 76px); }
+  .personas .nominado > span { padding-top: 0; }
+}
+
+/* ---------- Opciones de solo texto: bocadillos ---------- */
+.grid-nominados.frases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3svh, 34px) clamp(12px, 2vw, 26px); }
+.frases .nominado,
+.frases .nominado:hover,
+.frases .nominado.selected,
+.grid-nominados.frases.cerrada .nominado {
+  justify-content: center;
+  min-height: clamp(58px, 10svh, 112px);
+  border: 4px solid var(--negro);
+  border-radius: 18px;
+  background: var(--marfil);
+  color: var(--negro);
+  box-shadow: none;
+  transition: transform .25s var(--suave), opacity .25s;
+}
+.frases .nominado > span { flex: none; padding: 8px 14px; text-align: center; font: 400 clamp(1.3rem, min(2.5vw, 4.6svh), 2.3rem)/1.12 var(--titular); }
+.frases .nominado::after { content: ""; position: absolute; top: 100%; left: 28px; width: 26px; height: 18px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.frases .nominado:nth-child(even)::after { left: auto; right: 28px; transform: scaleX(-1); }
+@media (hover: hover) { .grid-nominados.frases:not(.cerrada) .nominado:hover { transform: translateY(-4px) rotate(-1deg); background: var(--oro-claro); } }
+.frases .nominado:focus-visible { outline-color: var(--oro-claro); }
+.frases .nominado.selected, .grid-nominados.frases.cerrada .nominado.selected { background: var(--oro); transform: scale(1.04); }
+.frases .nominado.selected::before { content: "✓"; display: grid; place-items: center; top: -16px; left: -12px; width: 36px; height: 36px; background: var(--rojo-moo); color: #fff; font-size: 1.2rem; font-weight: 800; }
+.frases.completa .nominado:not(.selected) { opacity: .35; }
+
+/* ---------- Opciones con foto: enteras y en grande ---------- */
+.paso.con-fotos.activo { display: block; min-height: 0; padding: clamp(12px, 1.6vw, 24px); }
+.con-fotos .paso-dibujo { float: left; width: clamp(76px, 12svh, 120px); height: clamp(76px, 12svh, 120px); margin-right: clamp(12px, 1.6vw, 24px); contain: none; object-position: center; }
+.con-fotos .paso-lado { display: block; padding: 0; }
+.con-fotos .paso-titulo { display: flex; flex-direction: column; justify-content: center; min-height: clamp(76px, 12svh, 120px); padding: 0; text-align: left; }
+.con-fotos .paso-titulo h3 { font-size: clamp(1.7rem, min(4.4vw, 7svh), 3.6rem); }
+.grid-nominados.fotos { --alto: clamp(160px, 24svh, 300px); clear: both; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: clamp(12px, 2svh, 22px) 0 0; }
+.fotos .nominado,
+.fotos .nominado:hover,
+.fotos .nominado.selected,
+.grid-nominados.fotos.cerrada .nominado {
+  flex: var(--forma) 1 calc(var(--forma) * var(--alto));
+  max-width: calc(var(--forma) * var(--alto) * 1.5);
+  border: 4px solid var(--negro);
+  background: var(--negro);
+  color: var(--marfil);
+  box-shadow: none;
+}
+.fotos .nominado img, .fotos .nominado video { width: 100%; height: auto; aspect-ratio: var(--forma); transition: transform .3s var(--suave); }
+.fotos .nominado picture { display: block; position: relative; overflow: hidden; }
+.fotos .nominado > span { padding: 8px 10px; text-align: center; font: 400 clamp(1.1rem, 1.7vw, 1.6rem)/1.15 var(--titular); }
+@media (hover: hover) { .grid-nominados.fotos:not(.cerrada) .nominado:hover img { transform: scale(1.04); } }
+.fotos .nominado:focus-visible { outline-color: var(--rojo-moo); }
+.fotos .nominado.selected, .grid-nominados.fotos.cerrada .nominado.selected { border-color: var(--rojo-moo); background: var(--rojo-moo); color: #fff; }
+.fotos .nominado.selected::before { content: "✓"; display: grid; place-items: center; top: 8px; left: 8px; width: 44px; height: 44px; background: var(--rojo-moo); color: #fff; font-size: 1.5rem; font-weight: 800; }
+.fotos.completa .nominado:not(.selected) { opacity: .4; }
+.fotos .btn-zoom, .fotos .btn-expand { top: auto; bottom: 0; right: 0; width: 40px; height: 40px; }
+@media (max-width: 760px) {
+  .grid-nominados.fotos { --alto: 132px; gap: 8px; }
+}
+/* En el ordenador, que quepan todas en una fila si no quedan demasiado pequeñas */
+@media (min-width: 961px) {
+  .grid-nominados.fotos:has(.nominado:nth-child(6)) { --alto: min(24svh, max(120px, (87vw - 110px) / var(--suma))); }
+  .fotos:has(.nominado:nth-child(6)) .nominado > span { padding-inline: 4px; font-size: clamp(1.05rem, 1.35vw, 1.6rem); overflow-wrap: normal; }
+}
+/* Con siete frases o más, tres por fila */
+.grid-nominados.frases:not(.largas):has(.nominado:nth-child(7)) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(8px, 1.4vw, 20px); }
+.frases:not(.largas):has(.nominado:nth-child(7)) .nominado > span { padding-inline: 6px; font-size: clamp(1.15rem, min(2vw, 4.2svh), 2rem); }
+/* Con nueve fotos o más: cinco por fila en el ordenador, dos en el móvil */
+.grid-nominados.fotos.muchas .nominado { flex: var(--forma) 1 0; min-width: 34%; max-width: none; }
+@media (min-width: 761px) {
+  .grid-nominados.fotos.muchas { max-width: max(720px, calc(var(--suma) / 2 * 32svh + 48px)); margin-inline: auto; }
+  .grid-nominados.fotos.muchas .nominado { min-width: 16.9%; }
+  .grid-nominados.fotos.muchas .nominado > span { font-size: clamp(1.1rem, 1.5vw, 1.6rem); }
+}
+/* Vídeos: "Ver" lo abre en grande; tocar el resto de la tarjeta vota */
+.btn-play { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; padding: 0 6px; border: 0; background: var(--marfil); color: var(--negro); font-weight: 800; }
+.btn-play:hover { background: var(--oro-claro); }
+.btn-play:focus-visible { outline: 3px solid var(--rojo-moo); outline-offset: -3px; }
+@media (max-width: 760px) {
+  .grid-nominados.fotos:has(.btn-play) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-nominados.fotos:has(.btn-play) .nominado { max-width: none; }
+  .fotos:has(.btn-play) .nominado img { aspect-ratio: 1; }
+  /* si son impares, la última va centrada */
+  .fotos:has(.btn-play) .nominado:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px); }
+}
+/* Ocho fotos anchas: cuatro por fila en el ordenador */
+@media (min-width: 761px) {
+  .grid-nominados.fotos.muchas .nominado:nth-last-child(n + 1):nth-last-child(-n + 8):first-child,
+  .grid-nominados.fotos.muchas .nominado:first-child:nth-last-child(8) ~ .nominado { min-width: 21%; }
+}
+/* Cuántos te faltan por elegir */
+.paso-titulo .paso-cuenta { display: table; margin-top: 8px; padding: 2px 12px; background: var(--rojo-moo); color: #fff; font-size: 1rem; font-weight: 800; line-height: 1.5; }
+.paso-titulo .paso-cuenta.lista { background: var(--negro); color: var(--oro-claro); }
+.papeleta-fila .papeleta-cara + .papeleta-cara { margin-left: -24px; border: 2px solid #fff; }
+@media (max-width: 760px) {
+  .paso-titulo .paso-cuenta { margin: 6px auto 0; font-size: .95rem; }
+  .con-fotos .paso-titulo .paso-cuenta { margin-left: 0; }
+}
+@media (max-width: 760px) and (max-height: 739px) {
+  .paso .paso-titulo .paso-cuenta { margin: 4px 0 0; }
+}
+@media (min-width: 761px) {
+  .paso:not(.papeleta) .paso-titulo p { display: inline-block; margin-right: 14px; }
+  .paso-titulo .paso-cuenta { margin-top: 0; }
+  .con-fotos .paso-titulo { display: block; min-height: 0; }
+}
+/* Muchas frases largas: dibujo pequeño arriba y cuatro por fila (dos en el móvil) */
+.grid-nominados.frases.largas { clear: both; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(10px, 1.3vw, 20px); padding: clamp(14px, 2svh, 24px) 0 18px; }
+.frases.largas .nominado { min-height: clamp(62px, 10svh, 96px); }
+.frases.largas .nominado > span { padding: 8px 10px; font-size: clamp(1.05rem, min(1.5vw, 3.2svh), 1.5rem); line-height: 1.2; text-wrap: balance; }
+@media (max-width: 760px) {
+  .grid-nominados.frases.largas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .frases:not(.largas):has(.nominado:nth-child(7)) .nominado > span { padding-inline: 2px; font-size: 1.08rem; }
+}
+/* Once fotos: 4 + 4 + 3 en el ordenador; en el móvil, la que queda suelta va centrada */
+@media (min-width: 761px) {
+  .grid-nominados.fotos.muchas .nominado:first-child:nth-last-child(11),
+  .grid-nominados.fotos.muchas .nominado:first-child:nth-last-child(11) ~ .nominado { min-width: 21%; max-width: 27%; }
+}
+@media (max-width: 760px) {
+  .grid-nominados.fotos.muchas .nominado:last-child:nth-child(odd) { max-width: 62%; }
+}
+/* El fondo rojo se come el rojo del aviso y de la marca */
+.paso[style*="#d4482f"] { --rojo-moo: #0b0a08; }
+/* Vídeos en el ordenador: cuatro por fila, todos con la misma portada */
+@media (min-width: 761px) {
+  .grid-nominados.fotos:has(.btn-play) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-nominados.fotos:has(.btn-play) .nominado { max-width: none; }
+  .fotos:has(.btn-play) .nominado img { aspect-ratio: auto; height: clamp(120px, 21svh, 260px); object-position: 50% 35%; }
+}
+/* Una foto muy alta no debe estirar a las de su fila */
+@media (min-width: 761px) {
+  .grid-nominados.fotos.muchas:has(.nominado:nth-child(11)) { align-items: flex-start; }
+}
+/* Con nueve vídeos o más, cinco por fila */
+@media (min-width: 961px) {
+  .grid-nominados.fotos:has(.btn-play):has(.nominado:nth-child(9)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+/* Con diez palabras o más, cuatro por fila en el ordenador */
+@media (min-width: 961px) {
+  .grid-nominados.frases:not(.largas):has(.nominado:nth-child(10)) { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; }
+  .frases:not(.largas):has(.nominado:nth-child(10)) .nominado > span { font-size: clamp(1.1rem, min(1.6vw, 4svh), 1.7rem); }
+}
+
+/* ============================================
+   OBDULIO & FRIENDS: votar en granate y crema
+============================================ */
+.paso { --rojo-moo: #7a1f2e; border-radius: 6px; overflow: hidden; }
+.paso.oscuro { --rojo-moo: #f6efe4; }
+.paso.oscuro .paso-cuenta { color: var(--oro); }
+.paso-titulo h3 { font: 900 clamp(1.9rem, min(4vw, 7.6svh), 3.8rem)/1.05 var(--titular); }
+.paso-titulo p { font-family: var(--texto); }
+.tira-pasos .votada { border-color: var(--oro); }
+.tira-pasos [aria-current] { border-color: var(--negro); }
+.papeleta.activo { background: var(--papel); box-shadow: var(--sombra); }
+.papeleta .paso-titulo h3 { color: var(--oro); }
+.papeleta-fila { border: 1.5px solid var(--linea); border-radius: 4px; background: var(--marfil); }
+.papeleta-fila:hover { background: var(--oro-claro); border-color: var(--oro); }
+.papeleta-fila.falta { border-color: var(--rosa); }
+#votacion .barra-voto { border-radius: 6px; background: var(--negro); }
+#votacion .progreso-pista { background: rgba(246, 239, 228, .2); }
+#votacion #progresoBarra { background: var(--rosa); }
+#votacion .barra-voto .btn { border-color: var(--marfil); color: var(--marfil); }
+#votacion .barra-voto .btn:hover { background: var(--marfil); color: var(--negro); }
+#votacion .barra-voto #pasoSiguiente { background: var(--marfil); color: var(--negro); }
+#votacion .barra-voto .btn.gold { background: var(--oro); border-color: var(--oro); color: var(--marfil); }
+.paso.oscuro .personas .nominado.selected img { border-color: var(--marfil); }
+.paso.oscuro .personas .nominado.selected::before { color: var(--oro); }
+.frases .nominado > span { font-weight: 700; font-size: clamp(1.15rem, min(2.1vw, 4svh), 2rem); }
+.frases .nominado.selected, .grid-nominados.frases.cerrada .nominado.selected { background: var(--oro); color: var(--marfil); }
+.paso.oscuro .frases .nominado.selected { background: var(--marfil); color: var(--oro); box-shadow: 0 0 0 4px var(--rosa); }
+.fotos .nominado > span { font-weight: 700; }
+.paso.oscuro .fotos .nominado.selected { border-color: var(--marfil); background: var(--marfil); color: var(--oro); }
