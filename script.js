@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=55";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=55";
+} from "./resultados.js?v=56";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=56";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -680,7 +680,7 @@ const CATEGORIAS_VOTACION = {
   // Premios a cosas: faltan las opciones (con foto o solo texto)
   "Huella digital": [
     { nombre: "Marta", foto: "fotos/opciones/huella-1.jpg", forma: 0.598 },
-    { nombre: "Laura", video: "videos/votar/huella-1.mp4", poster: "videos/votar/huella-1.jpg", forma: 1.767 },
+    { nombre: "Laura Moreno", video: "videos/votar/huella-1.mp4", poster: "videos/votar/huella-1.jpg", forma: 1.767 },
     { nombre: "Ana", foto: "fotos/opciones/huella-2.jpg", forma: 0.586 },
     { nombre: "Luci", video: "videos/votar/huella-2.mp4", poster: "videos/votar/huella-2.jpg", forma: 0.547 },
     { nombre: "Irene", foto: "fotos/opciones/huella-3.jpg", forma: 0.913 },
