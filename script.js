@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=2";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=2";
+} from "./resultados.js?v=3";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=3";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -69,15 +69,15 @@ async function pedirALaHoja(accion, datos = {}) {
 const loginMap = {
   // Se entra con el nombre de verdad; en el reparto y al votar sale el mote.
   // PROVISIONAL: fotos con emoji y contraseñas aquí mientras no haya hoja de Google.
-  "Ana": { mote: "José Antonia", clave: "poli7", foto: "fotos/participantes/ana.svg", avatar: "fotos/participantes/ana.svg" },
-  "La Luci": { mote: "Roberta", clave: "basket3", foto: "fotos/participantes/la-luci.svg", avatar: "fotos/participantes/la-luci.svg" },
-  "Marta": { mote: "Isidora", clave: "barba5", foto: "fotos/participantes/marta.svg", avatar: "fotos/participantes/marta.svg" },
-  "Lucía": { mote: "Asier", clave: "anillo8", foto: "fotos/participantes/lucia.svg", avatar: "fotos/participantes/lucia.svg" },
-  "Laura Dueñas": { mote: "Gon", clave: "morros4", foto: "fotos/participantes/laura-duenas.svg", avatar: "fotos/participantes/laura-duenas.svg" },
-  "Nuria": { mote: "Juanilla", clave: "flamenca6", foto: "fotos/participantes/nuria.svg", avatar: "fotos/participantes/nuria.svg" },
-  "Laura Moreno": { mote: "Calamara", clave: "calamar2", foto: "fotos/participantes/laura-moreno.svg", avatar: "fotos/participantes/laura-moreno.svg" },
-  "Claudia": { mote: "María Porras", clave: "cigarro9", foto: "fotos/participantes/claudia.svg", avatar: "fotos/participantes/claudia.svg" },
-  "Irene": { mote: "Miguelita", clave: "lengua1", foto: "fotos/participantes/irene.svg", avatar: "fotos/participantes/irene.svg" }
+  "Ana": { mote: "José Antonia", clave: "poli7", foto: "fotos/participantes/ana.jpg", avatar: "fotos/participantes/caras/ana.jpg" },
+  "La Luci": { mote: "Roberta", clave: "basket3", foto: "fotos/participantes/la-luci.jpg", avatar: "fotos/participantes/caras/la-luci.jpg" },
+  "Marta": { mote: "Isidora", clave: "barba5", foto: "fotos/participantes/marta.jpg", avatar: "fotos/participantes/caras/marta.jpg" },
+  "Lucía": { mote: "Asier", clave: "anillo8", foto: "fotos/participantes/lucia.jpg", avatar: "fotos/participantes/caras/lucia.jpg" },
+  "Laura Dueñas": { mote: "Gon", clave: "morros4", foto: "fotos/participantes/laura-duenas.jpg", avatar: "fotos/participantes/caras/laura-duenas.jpg" },
+  "Nuria": { mote: "Juanilla", clave: "flamenca6", foto: "fotos/participantes/nuria.jpg", avatar: "fotos/participantes/caras/nuria.jpg" },
+  "Laura Moreno": { mote: "Calamara", clave: "calamar2", foto: "fotos/participantes/laura-moreno.jpg", avatar: "fotos/participantes/caras/laura-moreno.jpg" },
+  "Claudia": { mote: "María Porras", clave: "cigarro9", foto: "fotos/participantes/claudia.jpg", avatar: "fotos/participantes/caras/claudia.jpg" },
+  "Irene": { mote: "Miguelita", clave: "lengua1", foto: "fotos/participantes/irene.jpg", avatar: "fotos/participantes/caras/irene.jpg" }
 };
 
 /* ============================
