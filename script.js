@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=41";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=41";
+} from "./resultados.js?v=42";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=42";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -633,7 +633,7 @@ const categoryImages = {
   "Fiestera del año": "fotos/categorias/fiestera.webp",
   "Foto del año": "fotos/categorias/foto.webp",
   "Vídeo del año": "fotos/categorias/video.webp",
-  "Mote / frase del año": "fotos/categorias/frase.webp",
+  "Frase del año": "fotos/categorias/frase.webp",
   "Outfit del año": "fotos/categorias/outfit.webp",
   "Lío del año": "fotos/categorias/lio.webp",
   "Sticker del año": "fotos/categorias/sticker.webp",
@@ -679,7 +679,7 @@ const CATEGORIAS_VOTACION = {
   "Huella digital": PERSONAS,
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
-  "Mote / frase del año": [
+  "Frase del año": [
     { nombre: "«Cagar una piña o mear una uva»" },
     { nombre: "«Nunca digas que de este agua nunca beberás, porque el camino puede ser largo y te puede dar sed» (Ana)" },
     { nombre: "«Van a ir unas de Brasil con culotes y nosotras hechas unas feas de moro» (Lucía)" },

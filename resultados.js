@@ -159,7 +159,7 @@ export function pintarResultados(todos, contenedor) {
 export function votosDeEjemplo() {
   const personas = Object.keys(loginMap);
   const deCosas = ["Fail del año", "Fiesta del año", "Foto del año", "Vídeo del año",
-    "Mote / frase del año", "Outfit del año", "Lío del año", "Sticker del año", "Pareja del año"];
+    "Frase del año", "Outfit del año", "Lío del año", "Sticker del año", "Pareja del año"];
   return Object.keys(categoryImages).flatMap(categoria => {
     const opciones = deCosas.includes(categoria)
       ? ["Opción 1", "Opción 2", "Opción 3", "Opción 4"]
