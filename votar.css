@@ -291,26 +291,26 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 #votacion .barra-voto { border-radius: 0; background: var(--noche); }
 
 /* ---------- Premios con fotos o vídeos: igual que los demás (medalla a la izquierda) ---------- */
-.paso.con-fotos.activo { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); align-items: start; padding: 0; }
-.paso.con-fotos .paso-dibujo { float: none; position: sticky; top: calc(var(--nav) + 70px); width: 100%; height: auto; max-height: min(560px, calc(100svh - var(--nav) - 120px)); aspect-ratio: 560 / 644; margin: 0; padding: clamp(16px, 3vw, 40px); }
-.paso.con-fotos .paso-lado { display: flex; justify-content: flex-start; padding: clamp(14px, 3.4svh, 44px) clamp(20px, 3vw, 44px); }
-.paso.con-fotos .paso-titulo { display: block; min-height: 0; text-align: left; }
-.paso.con-fotos .paso-titulo h3 { font-size: clamp(2rem, min(4.6vw, 8.4svh), 4.4rem); }
-.paso.con-fotos .grid-nominados.fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: none; margin: 0; padding: 0; }
-.paso.con-fotos .grid-nominados.fotos .nominado { min-width: 0; max-width: none; }
-.paso.con-fotos .fotos .nominado img, .paso.con-fotos .fotos .nominado video { aspect-ratio: 4 / 5; object-fit: contain; background: #140306; }
-.paso.con-fotos .grid-nominados.fotos .nominado > span { padding: 8px 8px 10px; font-size: clamp(1rem, 1.25vw, 1.3rem); overflow-wrap: break-word; hyphens: auto; }
+#votacion .paso.con-fotos.activo { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); align-items: start; padding: 0; }
+#votacion .paso.con-fotos .paso-dibujo { float: none; position: sticky; top: calc(var(--nav) + 70px); width: 100%; height: auto; max-height: min(560px, calc(100svh - var(--nav) - 120px)); aspect-ratio: 560 / 644; margin: 0; padding: clamp(16px, 3vw, 40px); }
+#votacion .paso.con-fotos .paso-lado { display: flex; justify-content: flex-start; padding: clamp(14px, 3.4svh, 44px) clamp(20px, 3vw, 44px); }
+#votacion .paso.con-fotos .paso-titulo { display: block; min-height: 0; text-align: left; }
+#votacion .paso.con-fotos .paso-titulo h3 { font-size: clamp(2rem, min(4.6vw, 8.4svh), 4.4rem); }
+#votacion .paso.con-fotos .grid-nominados.fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: none; margin: 0; padding: 0; }
+#votacion .paso.con-fotos .grid-nominados.fotos .nominado { grid-column: auto; justify-self: stretch; width: auto; min-width: 0; max-width: none; }
+#votacion .paso.con-fotos .fotos .nominado img, #votacion .paso.con-fotos .fotos .nominado video { width: 100%; height: auto; object-position: 50% 50%; aspect-ratio: 4 / 5; object-fit: contain; background: #140306; }
+#votacion .paso.con-fotos .grid-nominados.fotos .nominado > span { padding: 8px 8px 10px; font-size: clamp(1rem, 1.25vw, 1.3rem); overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 760px) {
-  .paso.con-fotos.activo { grid-template-columns: 1fr; }
-  .paso.con-fotos .paso-dibujo { position: static; justify-self: center; width: auto; height: clamp(90px, calc(100svh - 666px), 240px); padding: 10px 0 0; }
-  .paso.con-fotos .paso-lado { padding: 10px 10px 14px; }
-  .paso.con-fotos .paso-titulo { text-align: center; }
-  .paso.con-fotos .grid-nominados.fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #votacion .paso.con-fotos.activo { grid-template-columns: 1fr; }
+  #votacion .paso.con-fotos .paso-dibujo { position: static; justify-self: center; width: auto; height: clamp(90px, calc(100svh - 666px), 240px); padding: 10px 0 0; }
+  #votacion .paso.con-fotos .paso-lado { padding: 10px 10px 14px; }
+  #votacion .paso.con-fotos .paso-titulo { text-align: center; }
+  #votacion .paso.con-fotos .grid-nominados.fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 @media (max-width: 760px) and (max-height: 739px) {
-  .paso.con-fotos.activo { grid-template-columns: 96px minmax(0, 1fr); align-items: center; }
-  .paso.con-fotos .paso-dibujo { height: 96px; padding: 0; }
-  .paso.con-fotos .paso-lado { display: contents; }
-  .paso.con-fotos .paso-titulo { text-align: left; }
-  .paso.con-fotos .grid-nominados.fotos { padding: 10px 8px 12px; }
+  #votacion .paso.con-fotos.activo { grid-template-columns: 96px minmax(0, 1fr); align-items: center; }
+  #votacion .paso.con-fotos .paso-dibujo { height: 96px; padding: 0; }
+  #votacion .paso.con-fotos .paso-lado { display: contents; }
+  #votacion .paso.con-fotos .paso-titulo { text-align: left; }
+  #votacion .paso.con-fotos .grid-nominados.fotos { padding: 10px 8px 12px; }
 }
