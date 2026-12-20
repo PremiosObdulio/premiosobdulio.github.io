@@ -282,3 +282,10 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 .paso.oscuro .frases .nominado.selected { background: var(--marfil); color: var(--oro); box-shadow: 0 0 0 4px var(--rosa); }
 .fotos .nominado > span { font-weight: 700; }
 .paso.oscuro .fotos .nominado.selected { border-color: var(--marfil); background: var(--marfil); color: var(--oro); }
+/* Cada categoría, como una tarjeta de premio con filete */
+.paso:not(.papeleta) { outline: 1px solid rgba(245, 237, 224, .45); outline-offset: -12px; border-radius: 0; }
+.paso:not(.oscuro):not(.papeleta) { outline-color: rgba(125, 29, 48, .45); }
+.papeleta.activo { border: 1px solid var(--oro); outline: 1px solid var(--oro); outline-offset: -9px; border-radius: 0; }
+.papeleta .paso-titulo h3 { font-style: italic; }
+.tira-pasos button { border-width: 2px; }
+#votacion .barra-voto { border-radius: 0; background: var(--noche); }
