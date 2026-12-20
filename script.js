@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=26";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=26";
+} from "./resultados.js?v=27";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=27";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -679,6 +679,14 @@ const CATEGORIAS_VOTACION = {
   "Huella digital": PERSONAS,
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
+  "Fiesta del año": [
+    { nombre: "España campeona", foto: "fotos/opciones/fiesta-1.jpg", forma: 1.193 },
+    { nombre: "Todas de negro", foto: "fotos/opciones/fiesta-2.jpg", forma: 0.761 },
+    { nombre: "Vermut al sol", foto: "fotos/opciones/fiesta-3.jpg", forma: 0.557 },
+    { nombre: "Noche de Shreks", foto: "fotos/opciones/fiesta-4.jpg", forma: 0.847 },
+    { nombre: "Los calvos", foto: "fotos/opciones/fiesta-5.jpg", forma: 1.209 },
+    { nombre: "Zona Barceló", foto: "fotos/opciones/fiesta-6.jpg", forma: 0.737 },
+  ],
   "Foto del año": [
     { nombre: "Claudia y su flequillo", foto: "fotos/opciones/foto-1.jpg", forma: 0.740 },
     { nombre: "Fiesta dura en el coche de Simba", foto: "fotos/opciones/foto-2.jpg", forma: 0.747 },
