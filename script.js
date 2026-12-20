@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=14";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=14";
+} from "./resultados.js?v=15";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=15";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -381,29 +381,57 @@ window.closeVideoLightboxHard = function () {
   });
 })();
 /* ============================================
-   EL MOSAICO — MURO DE FOTOS Y VIDEOS
-   Casillas de varios tamaños; cada poco una gira
-   como una carta y enseña otra foto o video.
+   HERO LATERAL — CASCADA INFINITA DE IMÁGENES
 ============================================ */
 (function () {
+  const SEGUNDOS_POR_FOTO = 6;       // velocidad (menos = mas rapido)
+  const FOTOS_POR_LADO = 60;         // fotos por columna
+
   const TOTAL_FOTOS = 73;            // fotos/tiras/1.jpg ... 73.jpg
   const QUITADAS = [];               // numeros que no deben salir, ej: [12, 57]
-  const SEGUNDOS_GIRO = 1.7;         // cada cuanto gira una casilla
 
-  // Videos sin sonido: videos/1.mp4, videos/2.mp4 ... (con su portada videos/1.jpg). Pon aqui sus numeros.
+  const TODAS = Array.from({ length: TOTAL_FOTOS }, (_, i) => i + 1)
+    .filter(n => !QUITADAS.includes(n))
+    .map(n => `fotos/tiras/${n}.jpg`);
+
+  // Videos sin sonido: videos/1.mp4 ... con su portada videos/1.jpg. Cada numero es ancho / alto.
+  // Para quitar uno, borra su linea.
   const VIDEOS = [
-    // 1, 2, 3,
+    [1, 306/540], [2, 306/540], [3, 302/540], [4, 304/540],
+    [5, 304/540], [6, 304/540], [7, 302/540], [8, 302/540],
+    [9, 306/540], [10, 306/540], [11, 304/540], [12, 304/540],
+    [13, 304/540], [14, 406/540], [15, 306/540], [16, 960/540],
   ];
 
-  const COSAS = [
-    ...Array.from({ length: TOTAL_FOTOS }, (_, i) => i + 1)
-      .filter(n => !QUITADAS.includes(n))
-      .map(n => ({ tipo: "foto", src: `fotos/tiras/${n}.jpg` })),
-    ...VIDEOS.map(n => ({ tipo: "video", src: `videos/${n}.mp4`, portada: `videos/${n}.jpg` }))
-  ];
+  // Solo se cargan y se reproducen los videos que estan a la vista
+  const vigilante = new IntersectionObserver(entradas => entradas.forEach(({ target: video, isIntersecting }) => {
+    if (!isIntersecting) { video.pause(); return; }
+    if (!video.getAttribute("src")) video.src = video.dataset.src;
+    video.play().catch(() => {});   // si el movil no deja, se queda la portada
+  }), { rootMargin: "0px 150px" });
 
-  const muro = document.getElementById("mosaico");
-  if (!muro || !COSAS.length) return;
+  function crearVideo([numero, proporcion]) {
+    const video = document.createElement("video");
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.preload = "none";
+    video.poster = `videos/${numero}.jpg`;
+    video.dataset.src = `videos/${numero}.mp4`;
+    video.style.aspectRatio = proporcion;
+    vigilante.observe(video);
+    return video;
+  }
+
+  // Reparte los videos entre las fotos, a la misma distancia unos de otros
+  function intercalar(fotos, videos) {
+    const tira = fotos.slice();
+    const hueco = (fotos.length + videos.length) / (videos.length || 1);
+    videos.forEach((v, i) => tira.splice(Math.floor(i * hueco) + 1, 0, v));
+    return tira;
+  }
 
   function mezclar(arr) {
     const a = arr.slice();
@@ -413,97 +441,53 @@ window.closeVideoLightboxHard = function () {
     }
     return a;
   }
-  const cola = mezclar(COSAS);
 
-  function pintar(cara, cosa) {
-    cara.innerHTML = "";
-    cara.dataset.src = cosa.src;
-    cara.dataset.tipo = cosa.tipo;
-    if (cosa.tipo === "foto") {
-      const img = new Image();
-      img.alt = "";
-      img.src = cosa.src;
-      cara.appendChild(img);
-    } else {
-      const v = document.createElement("video");
-      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
-      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
-      v.poster = cosa.portada;
-      v.src = cosa.src;
-      cara.appendChild(v);
-      v.play().catch(() => {});
-    }
+  function crearHeroMarquee(selector, imagenes, direccion = "up") {
+    const cont = document.querySelector(selector + " .hero-stage");
+    if (!cont) return;
+
+    cont.innerHTML = "";
+    // duplicado para scroll infinito
+    const total = imagenes;
+    [...total, ...total].forEach(src => {
+      const div = document.createElement("div");
+      div.className = "hero-polaroid";
+      if (Array.isArray(src)) {
+        div.appendChild(crearVideo(src));
+      } else {
+        const img = new Image();
+        img.src = src;
+        div.appendChild(img);
+      }
+      cont.appendChild(div);
+    });
+
+    cont.style.animation = `${direccion === "up" ? "scrollCascadaUp" : "scrollCascadaDown"} ${total.length * SEGUNDOS_POR_FOTO}s linear infinite`;
   }
 
-  // 13 casillas: el CSS decide su tamaño y cuales se ven segun la pantalla
-  const LETRAS = "abcdefghijklm".split("");
-  LETRAS.forEach(l => {
-    const casilla = document.createElement("button");
-    casilla.type = "button";
-    casilla.className = "casilla c-" + l;
-    casilla.innerHTML = '<div class="carta"><div class="lado frente"></div><div class="lado detras"></div></div>';
-    pintar(casilla.querySelector(".frente"), cola.shift());
-    casilla.addEventListener("click", () => {
-      const cara = casilla.querySelector(casilla.classList.contains("girada") ? ".detras" : ".frente");
-      verEnGrande(cara.dataset.tipo, cara.dataset.src);
-    });
-    muro.appendChild(casilla);
+  function initLaterales() {
+    // se barajan todas juntas y cada tira coge las suyas, sin repetir entre ellas
+    vigilante.disconnect();
+    const mezcladas = mezclar(TODAS);
+    const videos = mezclar(VIDEOS);
+    const mitad = Math.ceil(videos.length / 2);
+    const lado = Math.min(FOTOS_POR_LADO - mitad, Math.floor(mezcladas.length / 2));
+    crearHeroMarquee(".hero-marquee.izquierda", intercalar(mezcladas.slice(0, lado), videos.slice(0, mitad)), "up");
+    crearHeroMarquee(".hero-marquee.derecha", intercalar(mezcladas.slice(lado, lado * 2), videos.slice(mitad)), "down");
+  }
+
+  // Cambiar aleatorio al cambiar de pestaña
+  document.querySelectorAll("nav button, nav .btn").forEach(btn => {
+    btn.addEventListener("click", initLaterales);
   });
 
-  let ultima = null;
-  function girarUna() {
-    if (document.hidden || !cola.length) return;
-    const visibles = [...muro.querySelectorAll(".casilla")]
-      .filter(c => c.offsetParent && c !== ultima && !c.classList.contains("cambiando"));
-    if (!visibles.length) return;
-    const casilla = visibles[Math.floor(Math.random() * visibles.length)];
-    ultima = casilla;
-    const girada = casilla.classList.contains("girada");
-    const oculta = casilla.querySelector(girada ? ".frente" : ".detras");
-    const vista = casilla.querySelector(girada ? ".detras" : ".frente");
-    const cosa = cola.shift();
-    casilla.classList.add("cambiando");
-    const listo = () => {
-      pintar(oculta, cosa);
-      requestAnimationFrame(() => {
-        casilla.classList.toggle("girada");
-        setTimeout(() => {
-          // lo que se ha dejado de ver vuelve al final de la cola
-          if (vista.dataset.src) cola.push(COSAS.find(c => c.src === vista.dataset.src));
-          vista.querySelector("video")?.pause();
-          vista.innerHTML = "";
-          vista.dataset.src = "";
-          casilla.classList.remove("cambiando");
-        }, 900);
-      });
-    };
-    if (cosa.tipo === "foto") {
-      const pre = new Image();
-      pre.onload = pre.onerror = listo;
-      pre.src = cosa.src;
-    } else listo();
-  }
-
-  // En grande (los videos con sonido y controles)
-  const grande = document.createElement("div");
-  grande.className = "foto-grande";
-  grande.hidden = true;
-  document.body.appendChild(grande);
-  function verEnGrande(tipo, src) {
-    if (!src) return;
-    grande.innerHTML = (tipo === "video"
-      ? `<video src="${src}" controls autoplay playsinline></video>`
-      : `<img src="${src}" alt="">`) + '<button type="button" aria-label="Cerrar">&times;</button>';
-    grande.hidden = false;
-  }
-  function cerrar() { grande.querySelector("video")?.pause(); grande.hidden = true; grande.innerHTML = ""; }
-  grande.addEventListener("click", e => { if (e.target.tagName !== "VIDEO") cerrar(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !grande.hidden) cerrar(); });
-
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(girarUna, SEGUNDOS_GIRO * 1000);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLaterales);
+  } else {
+    initLaterales();
   }
 })();
+
 
 
 /* ============================================
