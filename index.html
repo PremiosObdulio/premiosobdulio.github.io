@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=46">
-  <link rel="stylesheet" href="resultados.css?v=46">
-  <link rel="stylesheet" href="votar.css?v=46">
+  <link rel="stylesheet" href="style.css?v=48">
+  <link rel="stylesheet" href="resultados.css?v=48">
+  <link rel="stylesheet" href="votar.css?v=48">
 </head>
 <body>
 
@@ -125,26 +125,41 @@
 
       <!-- Programa de mano -->
       <div class="programa">
-        <div class="programa-papel">
+        <div class="programa-cab">
           <p class="ornamento">C&oacute;mo funciona</p>
           <h2 class="programa-titulo">Tres pasos y a votar</h2>
-          <button type="button" class="acto" onclick="mostrarSeccion('categorias')">
-            <span class="acto-num">I</span>
-            <span class="acto-texto"><strong>Los premios</strong><small>Todas las categor&iacute;as de la gala, sobre por sobre.</small></span>
-            <span class="acto-flecha" aria-hidden="true">&rarr;</span>
-          </button>
-          <button type="button" class="acto" onclick="mostrarSeccion('participantes')">
-            <span class="acto-num">II</span>
-            <span class="acto-texto"><strong>El reparto</strong><small><b data-contar="participante"></b> candidatas a llev&aacute;rselo todo. O nada.</small></span>
-            <span class="acto-flecha" aria-hidden="true">&rarr;</span>
-          </button>
-          <button type="button" class="acto" onclick="mostrarSeccion('tu-votacion')">
-            <span class="acto-num">III</span>
-            <span class="acto-texto"><strong>Tu papeleta</strong><small>Repasa lo que has votado antes de que se abran los sobres.</small></span>
-            <span class="acto-flecha" aria-hidden="true">&rarr;</span>
-          </button>
-          <p class="programa-pie">Vota con cabeza. O sin ella, como el resto del a&ntilde;o.</p>
         </div>
+        <div class="entradas">
+          <button type="button" class="entrada" onclick="mostrarSeccion('categorias')">
+            <span class="entrada-num">Paso 1</span>
+            <span class="entrada-dibujo abanico" aria-hidden="true">
+              <img src="fotos/categorias/borracha.webp" alt=""><img src="fotos/categorias/foto.webp" alt=""><img src="fotos/categorias/frase.webp" alt="">
+            </span>
+            <span class="entrada-dato">14</span>
+            <strong>Los premios</strong>
+            <small>Mira todas las categor&iacute;as, sobre por sobre.</small>
+            <span class="entrada-ir">Ver premios <i>&rarr;</i></span>
+          </button>
+          <button type="button" class="entrada" onclick="mostrarSeccion('participantes')">
+            <span class="entrada-num">Paso 2</span>
+            <span class="entrada-dibujo caras" aria-hidden="true">
+              <img src="fotos/participantes/caras/ana.jpg" alt=""><img src="fotos/participantes/caras/la-luci.jpg" alt=""><img src="fotos/participantes/caras/marta.jpg" alt=""><img src="fotos/participantes/caras/lucia.jpg" alt=""><img src="fotos/participantes/caras/laura-duenas.jpg" alt=""><img src="fotos/participantes/caras/nuria.jpg" alt=""><img src="fotos/participantes/caras/laura-moreno.jpg" alt=""><img src="fotos/participantes/caras/claudia.jpg" alt=""><img src="fotos/participantes/caras/irene.jpg" alt="">
+            </span>
+            <span class="entrada-dato">9</span>
+            <strong>El reparto</strong>
+            <small>Candidatas a llev&aacute;rselo todo. O nada.</small>
+            <span class="entrada-ir">Ver el reparto <i>&rarr;</i></span>
+          </button>
+          <button type="button" class="entrada" onclick="mostrarSeccion('tu-votacion')">
+            <span class="entrada-num">Paso 3</span>
+            <span class="entrada-dibujo buda" aria-hidden="true"><img src="fotos/mascota-sobre.webp" alt=""></span>
+            <span class="entrada-dato">&check;</span>
+            <strong>Tu papeleta</strong>
+            <small>Repasa lo que has votado antes de que se abran los sobres.</small>
+            <span class="entrada-ir">Ver mi papeleta <i>&rarr;</i></span>
+          </button>
+        </div>
+        <p class="programa-pie">Vota con cabeza. O sin ella, como el resto del a&ntilde;o.</p>
       </div>
     </header>
   </div>
@@ -298,7 +313,7 @@
   </div>
 
   <!-- script.js: login y votos · ui.js: solo detalles visuales -->
-  <script type="module" src="script.js?v=46"></script>
-  <script type="module" src="ui.js?v=46"></script>
+  <script type="module" src="script.js?v=48"></script>
+  <script type="module" src="ui.js?v=48"></script>
 </body>
 </html>
