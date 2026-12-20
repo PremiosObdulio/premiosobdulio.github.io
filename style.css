@@ -395,7 +395,7 @@ main > .seccion { min-height: 100vh; padding: calc(var(--nav) + clamp(40px, 6vw,
 .nominado { position: relative; display: flex; flex-direction: column; cursor: pointer; background: var(--papel); transition: opacity .25s, background .2s, color .2s; }
 .nominado img,
 .nominado video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #000; }
-.nominado > span { flex: 1; padding: 14px 16px 16px; font-size: 1.1rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.nominado > span { flex: 1; padding: 14px 16px 16px; font-size: 1.1rem; font-weight: 700; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
 .grid-nominados.completa .nominado:not(.selected) { opacity: .45; }
 .grid-nominados.completa .nominado:not(.selected):hover { opacity: 1; }
 .nominado.selected { background: var(--oro); color: var(--marfil); box-shadow: 0 0 0 5px var(--oro); }
