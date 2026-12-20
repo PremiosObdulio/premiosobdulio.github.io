@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=44";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=44";
+} from "./resultados.js?v=45";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=45";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -679,10 +679,10 @@ const CATEGORIAS_VOTACION = {
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
   "Huella digital": [
-    { nombre: "El poema a María", foto: "fotos/opciones/huella-1.jpg", forma: 0.598 },
-    { nombre: "La faja", video: "videos/votar/huella-1.mp4", poster: "videos/votar/huella-1.jpg", forma: 1.767 },
-    { nombre: "Huella 3", foto: "fotos/opciones/huella-2.jpg", forma: 0.586 },
-    { nombre: "Huella 4", video: "videos/votar/huella-2.mp4", poster: "videos/votar/huella-2.jpg", forma: 0.547 },
+    { nombre: "Marta", foto: "fotos/opciones/huella-1.jpg", forma: 0.598 },
+    { nombre: "Laura", video: "videos/votar/huella-1.mp4", poster: "videos/votar/huella-1.jpg", forma: 1.767 },
+    { nombre: "Ana", foto: "fotos/opciones/huella-2.jpg", forma: 0.586 },
+    { nombre: "Luci", video: "videos/votar/huella-2.mp4", poster: "videos/votar/huella-2.jpg", forma: 0.547 },
   ],
   "Frase del año": [
     { nombre: "«Cagar una piña o mear una uva»" },
