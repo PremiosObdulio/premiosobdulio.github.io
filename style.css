@@ -367,7 +367,8 @@ main > .seccion { min-height: 100vh; padding: calc(var(--nav) + clamp(40px, 6vw,
   font: italic 400 1.6rem/1 var(--titular);
   transition: transform .45s var(--suave);
 }
-.categoria img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.categoria img { position: relative; z-index: 3; width: 88%; aspect-ratio: 1; object-fit: contain; margin: 2% auto 0; filter: drop-shadow(0 8px 14px rgba(75, 12, 26, .25)); }
+.categoria::after { z-index: 2; }
 .categoria h3 { font: italic 700 clamp(1.1rem, 1.7vw, 1.35rem)/1.2 var(--titular); text-align: center; overflow-wrap: anywhere; }
 @media (hover: hover) {
   .categoria:hover { transform: translateY(-6px); }

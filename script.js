@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=17";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=17";
+} from "./resultados.js?v=18";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=18";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -627,19 +627,19 @@ const DEFAULT_PLACA = "fotos/logo-obdulio.svg";
 
 const categoryImages = {
   "Borracha del año": "fotos/categorias/borracha.svg",
-  "Fail del año": "fotos/categorias/fail.svg",
-  "MVP del año": "fotos/categorias/mvp.svg",
-  "Fiesta del año": "fotos/categorias/fiesta.svg",
-  "Fiestera del año": "fotos/categorias/fiestera.svg",
-  "Foto del año": "fotos/categorias/foto.svg",
-  "Vídeo del año": "fotos/categorias/video.svg",
-  "Mote / frase del año": "fotos/categorias/frase.svg",
-  "Outfit del año": "fotos/categorias/outfit.svg",
-  "Lío del año": "fotos/categorias/lio.svg",
-  "Sticker del año": "fotos/categorias/sticker.svg",
-  "Pareja del año": "fotos/categorias/pareja.svg",
-  "Huella digital": "fotos/categorias/huella.svg",
-  "Viajera del año": "fotos/categorias/viajera.svg",
+  "Fail del año": "fotos/categorias/fail.webp",
+  "MVP del año": "fotos/categorias/mvp.webp",
+  "Fiesta del año": "fotos/categorias/fiesta.webp",
+  "Fiestera del año": "fotos/categorias/fiestera.webp",
+  "Foto del año": "fotos/categorias/foto.webp",
+  "Vídeo del año": "fotos/categorias/video.webp",
+  "Mote / frase del año": "fotos/categorias/frase.webp",
+  "Outfit del año": "fotos/categorias/outfit.webp",
+  "Lío del año": "fotos/categorias/lio.webp",
+  "Sticker del año": "fotos/categorias/sticker.webp",
+  "Pareja del año": "fotos/categorias/pareja.webp",
+  "Huella digital": "fotos/categorias/huella.webp",
+  "Viajera del año": "fotos/categorias/viajera.webp",
 };
 
 

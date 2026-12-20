@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-<defs><radialGradient id="g" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#a1314a"/><stop offset=".55" stop-color="#7d1d30"/><stop offset="1" stop-color="#4b0c1a"/></radialGradient></defs>
-<path d="M150 300 L120 385 L150 370 L170 395 L195 320Z M250 300 L280 385 L250 370 L230 395 L205 320Z" fill="#4b0c1a"/>
-<circle cx="200" cy="195" r="160" fill="#eab6bd"/>
-<circle cx="200" cy="195" r="148" fill="url(#g)"/>
-<circle cx="200" cy="195" r="132" fill="none" stroke="#eab6bd" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-<g fill="none" stroke="#fffbf4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-<path d="M116 236 C130 126 222 128 204 202 C190 262 116 236 156 172 C196 112 290 146 264 212 C244 264 186 246 208 194 C226 150 292 172 284 236 C278 276 230 286 214 262" stroke="#eab6bd" stroke-width="10"/><path d="M116 236 L104 266 M214 262 L238 282"/><text x="262" y="140" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#fffbf4" stroke="none">?!</text>
-</g></svg>
