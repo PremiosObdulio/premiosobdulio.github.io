@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=62";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=62";
+} from "./resultados.js?v=63";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=63";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -679,6 +679,18 @@ const CATEGORIAS_VOTACION = {
   "Fiestera del año": PERSONAS,
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
+  "Fail del año": [
+    { nombre: "Fail 1", foto: "fotos/opciones/fail-1.jpg", forma: 0.740 },
+    { nombre: "Fail 8", video: "videos/votar/fail-1.mp4", poster: "videos/votar/fail-1.jpg", forma: 0.750 },
+    { nombre: "Fail 2", foto: "fotos/opciones/fail-2.jpg", forma: 0.754 },
+    { nombre: "Fail 3", foto: "fotos/opciones/fail-3.jpg", forma: 0.757 },
+    { nombre: "Fail 9", video: "videos/votar/fail-2.mp4", poster: "videos/votar/fail-2.jpg", forma: 0.750 },
+    { nombre: "Fail 4", foto: "fotos/opciones/fail-4.jpg", forma: 0.744 },
+    { nombre: "Fail 5", foto: "fotos/opciones/fail-5.jpg", forma: 0.761 },
+    { nombre: "Fail 10", video: "videos/votar/fail-3.mp4", poster: "videos/votar/fail-3.jpg", forma: 0.567 },
+    { nombre: "Fail 6", foto: "fotos/opciones/fail-6.jpg", forma: 0.828 },
+    { nombre: "Fail 7", foto: "fotos/opciones/fail-7.jpg", forma: 0.512 },
+  ],
   "Outfit del año": [
     { nombre: "La careta", foto: "fotos/opciones/outfit-1.jpg", forma: 0.759 },
     { nombre: "El pijama con culo", foto: "fotos/opciones/outfit-2.jpg", forma: 0.754 },
