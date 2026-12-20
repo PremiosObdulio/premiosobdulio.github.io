@@ -555,3 +555,15 @@ body:has(#login[style*="block"]) footer { display: none; }
 /* Nombre de verdad debajo del mote */
 .participante .nombre-real { margin-top: -6px; font-size: .74rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--apagado); text-align: center; }
 .nominado .nombre-real { display: block; margin-top: 1px; font: 700 .68rem/1.2 var(--texto); letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+
+/* ===== La mascota ===== */
+.mascota { position: relative; margin: 0 0 4px; display: grid; justify-items: center; animation: mascota-risa 3.2s ease-in-out infinite; }
+.mascota img { width: clamp(110px, 14vw, 160px); aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 50%;
+  border: 4px solid #e8c36a; outline: 2px solid var(--marfil); outline-offset: 4px;
+  box-shadow: 0 0 0 10px rgba(232, 195, 106, .18), 0 0 60px rgba(255, 210, 120, .45), 0 18px 40px rgba(0,0,0,.45); }
+.mascota figcaption { margin-top: -14px; position: relative; padding: 5px 16px; background: var(--oro); color: var(--marfil);
+  font: 700 .72rem/1 "DM Sans", sans-serif; letter-spacing: .22em; text-transform: uppercase; border: 1px solid #e8c36a; }
+.login-mascota { display: block; width: 84px; height: 84px; margin: -4px auto 10px; object-fit: cover; object-position: 50% 30%;
+  border-radius: 50%; border: 3px solid #c9a24f; box-shadow: 0 0 0 5px var(--papel), 0 0 0 6px var(--oro); animation: mascota-risa 3.2s ease-in-out infinite; }
+@keyframes mascota-risa { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .mascota, .login-mascota { animation: none; } }
