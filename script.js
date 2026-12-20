@@ -67,8 +67,16 @@ async function pedirALaHoja(accion, datos = {}) {
 ============================ */
 // Participantes. Con la hoja conectada (URL_HOJA) las contraseñas van en la hoja, no aquí.
 const loginMap = {
-  // PROVISIONAL: usuario para ver la web mientras llegan los participantes. Borrar al poner los de verdad.
-  "Invitado": { clave: "obdulio", avatar: "fotos/invitado.svg" }
+  // PROVISIONAL: fotos con emoji y contraseñas aquí mientras no haya hoja de Google.
+  "José Antonia": { clave: "poli7", foto: "fotos/participantes/jose-antonia.svg", avatar: "fotos/participantes/jose-antonia.svg" },
+  "Roberta": { clave: "basket3", foto: "fotos/participantes/roberta.svg", avatar: "fotos/participantes/roberta.svg" },
+  "Isidora": { clave: "barba5", foto: "fotos/participantes/isidora.svg", avatar: "fotos/participantes/isidora.svg" },
+  "Asier": { clave: "anillo8", foto: "fotos/participantes/asier.svg", avatar: "fotos/participantes/asier.svg" },
+  "Gon": { clave: "morros4", foto: "fotos/participantes/gon.svg", avatar: "fotos/participantes/gon.svg" },
+  "Juanilla": { clave: "flamenca6", foto: "fotos/participantes/juanilla.svg", avatar: "fotos/participantes/juanilla.svg" },
+  "Calamara": { clave: "calamar2", foto: "fotos/participantes/calamara.svg", avatar: "fotos/participantes/calamara.svg" },
+  "María Porras": { clave: "cigarro9", foto: "fotos/participantes/maria-porras.svg", avatar: "fotos/participantes/maria-porras.svg" },
+  "Miguelita": { clave: "lengua1", foto: "fotos/participantes/miguelita.svg", avatar: "fotos/participantes/miguelita.svg" }
 };
 
 /* ============================
@@ -77,7 +85,7 @@ const loginMap = {
 function mostrarPerfil(nombre) {
   const info = loginMap[nombre] || {};
   document.getElementById("nombreUsuario").textContent = nombre;
-  document.getElementById("avatarUsuario").src = info.avatar || "fotos/invitado.svg";
+  document.getElementById("avatarUsuario").src = info.avatar || "fotos/logo-obdulio.svg";
   document.getElementById("perfilUsuario").style.display = "flex";
 }
 
@@ -169,7 +177,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
    CONTROL DE ACCESO 
 ============================ */
 // Administradores: los únicos que ven los resultados
-const ADMINS = ["Invitado"];   // PROVISIONAL
+const ADMINS = ["Asier"];   // PROVISIONAL: falta decir quién más
 
 function esAdmin() {
   return ADMINS.includes(localStorage.getItem("usuarioLogueado"));
@@ -642,7 +650,7 @@ const categoryImages = {
 // Las 10 personas, como opciones para votar
 const PERSONAS = Object.entries(loginMap).map(([nombre, info]) => ({
   nombre,
-  foto: `fotos/participantes/${nombre.toLowerCase()}.jpg`,
+  foto: info.foto || info.avatar,
   cara: info.avatar
 }));
 
@@ -1275,7 +1283,15 @@ window.addEventListener("click", (e) => {
 // DESCRIPCIONES DE PARTICIPANTES
 // ===============================
 const descripciones = {
-  "Invitado": "Usuario de prueba para ver cómo queda la web. Desaparece en cuanto lleguen los nominados de verdad."
+  "José Antonia": "",
+  "Roberta": "",
+  "Isidora": "",
+  "Asier": "",
+  "Gon": "",
+  "Juanilla": "",
+  "Calamara": "",
+  "María Porras": "",
+  "Miguelita": ""
 };
 
 
