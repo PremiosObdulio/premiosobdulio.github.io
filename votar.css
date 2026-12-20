@@ -296,8 +296,8 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 #votacion .paso.con-fotos .paso-lado { display: flex; justify-content: flex-start; padding: clamp(14px, 3.4svh, 44px) clamp(20px, 3vw, 44px); }
 #votacion .paso.con-fotos .paso-titulo { display: block; min-height: 0; text-align: left; }
 #votacion .paso.con-fotos .paso-titulo h3 { font-size: clamp(2rem, min(4.6vw, 8.4svh), 4.4rem); }
-#votacion .paso.con-fotos .grid-nominados.fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: none; margin: 0; padding: 0; }
-#votacion .paso.con-fotos .grid-nominados.fotos .nominado { grid-column: auto; justify-self: stretch; width: auto; min-width: 0; max-width: none; }
+#votacion .paso.con-fotos .grid-nominados.fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 12px; max-width: none; margin: 0; padding: 0; }
+#votacion .paso.con-fotos .grid-nominados.fotos .nominado { grid-column: auto; justify-self: stretch; align-self: stretch; height: auto; width: auto; min-width: 0; max-width: none; }
 #votacion .paso.con-fotos .fotos .nominado img, #votacion .paso.con-fotos .fotos .nominado video { width: 100%; height: auto; object-position: 50% 50%; aspect-ratio: 4 / 5; object-fit: contain; background: #140306; }
 #votacion .paso.con-fotos .grid-nominados.fotos .nominado > span { padding: 8px 8px 10px; font-size: clamp(1rem, 1.25vw, 1.3rem); overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 760px) {

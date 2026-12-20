@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=30";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=30";
+} from "./resultados.js?v=32";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=32";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -693,17 +693,17 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Shrek en la oscuridad", video: "videos/votar/video-11.mp4", poster: "videos/votar/video-11.jpg", forma: 0.561 },
   ],
   "Fiesta del año": [
-    { nombre: "España campeona", foto: "fotos/opciones/fiesta-1.jpg", forma: 1.193 },
-    { nombre: "Todas de negro", foto: "fotos/opciones/fiesta-2.jpg", forma: 0.761 },
-    { nombre: "Vermut al sol", foto: "fotos/opciones/fiesta-3.jpg", forma: 0.557 },
-    { nombre: "Noche de Shreks", foto: "fotos/opciones/fiesta-4.jpg", forma: 0.847 },
-    { nombre: "Los calvos", foto: "fotos/opciones/fiesta-5.jpg", forma: 1.209 },
-    { nombre: "Zona Barceló", foto: "fotos/opciones/fiesta-6.jpg", forma: 0.737 },
-    { nombre: "Fiesta en la plaza", video: "videos/votar/fiesta-1.mp4", poster: "videos/votar/fiesta-1.jpg", forma: 0.564 },
-    { nombre: "Verbena de noche", video: "videos/votar/fiesta-2.mp4", poster: "videos/votar/fiesta-2.jpg", forma: 0.564 },
-    { nombre: "Brindis con vasos", video: "videos/votar/fiesta-3.mp4", poster: "videos/votar/fiesta-3.jpg", forma: 0.750 },
-    { nombre: "Concierto morado", video: "videos/votar/fiesta-4.mp4", poster: "videos/votar/fiesta-4.jpg", forma: 0.564 },
-    { nombre: "Baile en el sofá", video: "videos/votar/fiesta-5.mp4", poster: "videos/votar/fiesta-5.jpg", forma: 0.567 },
+    { nombre: "Mundial", foto: "fotos/opciones/fiesta-1.jpg", forma: 1.193 },
+    { nombre: "Romería", video: "videos/votar/fiesta-1.mp4", poster: "videos/votar/fiesta-1.jpg", forma: 0.564 },
+    { nombre: "Navidades", foto: "fotos/opciones/fiesta-2.jpg", forma: 0.761 },
+    { nombre: "Domingo de Ramos", video: "videos/votar/fiesta-2.mp4", poster: "videos/votar/fiesta-2.jpg", forma: 0.564 },
+    { nombre: "Semana Santa", foto: "fotos/opciones/fiesta-3.jpg", forma: 0.557 },
+    { nombre: "ProyectoY", video: "videos/votar/fiesta-3.mp4", poster: "videos/votar/fiesta-3.jpg", forma: 0.750 },
+    { nombre: "Carnavales", foto: "fotos/opciones/fiesta-4.jpg", forma: 0.847 },
+    { nombre: "Zodiak", video: "videos/votar/fiesta-4.mp4", poster: "videos/votar/fiesta-4.jpg", forma: 0.564 },
+    { nombre: "Carnaval de Miguelturra", foto: "fotos/opciones/fiesta-5.jpg", forma: 1.209 },
+    { nombre: "Ferias", video: "videos/votar/fiesta-5.mp4", poster: "videos/votar/fiesta-5.jpg", forma: 0.567 },
+    { nombre: "Feria de Albacete", foto: "fotos/opciones/fiesta-6.jpg", forma: 0.737 },
   ],
   "Foto del año": [
     { nombre: "Claudia y su flequillo", foto: "fotos/opciones/foto-1.jpg", forma: 0.740 },
