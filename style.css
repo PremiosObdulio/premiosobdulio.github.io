@@ -574,55 +574,80 @@ body:has(#login[style*="block"]) footer { display: none; }
 @media (max-width: 960px) { #loginCollage { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(7, 1fr); gap: 2vw; padding: 2vw; } }
 @media (max-width: 640px) { #loginCollage { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(8, 1fr); } }
 
-/* foto en grande */
-.foto-grande { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: 4vw; background: rgba(20, 4, 8, .92); cursor: zoom-out; }
-.foto-grande[hidden] { display: none; }
-.foto-grande img { max-width: 100%; max-height: 88vh; padding: 10px 10px 34px; background: var(--papel); box-shadow: 0 30px 60px rgba(0, 0, 0, .6); }
-.foto-grande button { position: absolute; top: 14px; right: 18px; border: 0; background: none; color: var(--marfil); font-size: 2.6rem; line-height: 1; cursor: pointer; }
 
-/* ===== Montón de fotos sobre la mesa ===== */
-.mesa {
-  padding: clamp(56px, 8vw, 96px) var(--margen) clamp(48px, 7vw, 88px);
-  background: radial-gradient(ellipse 70% 60% at 50% 0%, #3a0a15 0%, var(--noche) 75%);
+/* ===== El cine: se proyectan fotos y videos ===== */
+.cine {
+  padding: clamp(56px, 8vw, 96px) var(--margen) 0;
+  background: radial-gradient(ellipse 80% 55% at 50% 30%, #2c0710 0%, #120205 70%);
   color: var(--marfil);
+  overflow: hidden;
 }
-.mesa-cabecera { display: grid; justify-items: center; gap: 12px; margin-bottom: clamp(24px, 4vw, 44px); text-align: center; }
-.mesa-cabecera .ornamento { color: var(--rosa); }
-.mesa-cabecera h2 { font: italic 900 clamp(2.4rem, 6.4vw, 5rem)/1 var(--titular); letter-spacing: -.02em; }
-.mesa-cabecera p:last-child { color: rgba(245, 237, 224, .7); }
-/* el tapete: terciopelo granate con borde de madera y un foco encima */
-.mesa-fotos {
-  position: relative; overflow: hidden;
-  max-width: 1300px; height: clamp(460px, 62vw, 720px); margin: 0 auto;
-  border-radius: 18px;
+.cine-cabecera { display: grid; justify-items: center; gap: 12px; margin-bottom: clamp(26px, 4vw, 46px); text-align: center; }
+.cine-cabecera .ornamento { color: var(--rosa); }
+.cine-cabecera h2 { font: italic 900 clamp(2.4rem, 6.4vw, 5rem)/1 var(--titular); letter-spacing: -.02em; }
+.sala { position: relative; max-width: 1150px; margin: 0 auto; }
+.pantalla-marco {
+  position: relative; z-index: 1;
+  padding: clamp(6px, 1vw, 12px);
+  background: #070103;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(232, 195, 106, .35), 0 0 90px 10px rgba(255, 236, 200, .13), 0 0 200px 40px rgba(125, 29, 48, .35);
+}
+.pantalla { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b0204; border-radius: 2px; }
+.plano { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+.plano.activo { opacity: 1; }
+/* fondo: la misma foto difuminada, para que no queden bandas negras */
+.plano::before { content: ""; position: absolute; inset: -40px; background: var(--fondo) center / cover; filter: blur(26px) brightness(.45) saturate(1.2); }
+.plano img, .plano video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.plano.activo img { animation: acercar 6.5s linear forwards; }
+@keyframes acercar { from { scale: 1; } to { scale: 1.07; } }
+/* grano de pelicula y un poco de parpadeo */
+.pantalla::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background:
-    radial-gradient(ellipse 60% 55% at 50% 42%, rgba(255, 225, 180, .16), transparent 70%),
-    repeating-linear-gradient(45deg, rgba(0, 0, 0, .05) 0 2px, transparent 2px 5px),
-    linear-gradient(160deg, #6e1828, #4b0c1a 60%, #3a0814);
-  box-shadow: inset 0 0 0 10px #3b2014, inset 0 0 0 12px #6b4128, inset 0 0 70px 20px rgba(0, 0, 0, .55), 0 30px 60px -20px rgba(0, 0, 0, .7);
-  touch-action: pan-y;
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .45) 100%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px);
+  animation: grano .18s steps(3) infinite;
 }
-.foto-mesa {
-  position: absolute; margin: 0;
-  width: clamp(120px, 15vw, 210px); aspect-ratio: 4 / 5;
-  padding: 8px 8px 26px; background: var(--papel);
-  box-shadow: 0 10px 22px -6px rgba(0, 0, 0, .65);
-  rotate: var(--r);
-  cursor: grab; user-select: none; touch-action: none;
-  transition: box-shadow .2s, scale .2s, opacity 1.5s;
+@keyframes grano { 33% { background-position: 0 0, 2px -1px; opacity: .92; } 66% { background-position: 0 0, -1px 2px; opacity: 1; } }
+.pantalla::before { content: ""; position: absolute; inset: 0; z-index: 3; background: #fff6e4; opacity: 0; pointer-events: none; }
+.pantalla.parpadeo::before { animation: destello .55s ease-out; }
+@keyframes destello { 0% { opacity: 0; } 15% { opacity: .22; } 30% { opacity: .05; } 45% { opacity: .14; } 100% { opacity: 0; } }
+/* mandos */
+.cine-flecha {
+  position: absolute; z-index: 4; top: 50%; translate: 0 -50%;
+  width: 52px; height: 52px; border: 1px solid rgba(245, 237, 224, .4); border-radius: 50%;
+  background: rgba(20, 4, 8, .55); color: var(--marfil); font: 400 2rem/1 var(--titular); cursor: pointer;
+  opacity: 0; transition: opacity .25s, background .2s;
 }
-.foto-mesa img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; pointer-events: none; }
-.foto-mesa:hover { box-shadow: 0 16px 30px -6px rgba(0, 0, 0, .75); }
-.foto-mesa.cogida { cursor: grabbing; scale: 1.06; box-shadow: 0 30px 46px -10px rgba(0, 0, 0, .8); }
-/* cae desde arriba sobre el montón */
-.foto-mesa.cayendo { animation: caer-mesa .9s cubic-bezier(.25, .9, .35, 1.15) both; }
-@keyframes caer-mesa {
-  from { scale: 1.9; translate: 0 -40px; opacity: 0; rotate: calc(var(--r) - 30deg); box-shadow: 0 60px 80px -10px rgba(0, 0, 0, .3); }
-  60% { opacity: 1; }
+.cine-flecha.antes { left: 22px; }
+.cine-flecha.despues { right: 22px; }
+.pantalla-marco:hover .cine-flecha, .cine-flecha:focus-visible { opacity: 1; }
+.cine-flecha:hover { background: var(--oro); }
+.cine-chapa {
+  position: absolute; z-index: 4; top: 22px; right: 22px; display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px 6px 14px; border-radius: 999px; background: rgba(20, 4, 8, .6);
+  font: 700 .75rem/1 "DM Sans", sans-serif; letter-spacing: .12em; color: rgba(245, 237, 224, .8);
 }
-.foto-mesa.retirada { opacity: 0; pointer-events: none; }
+.cine-sonido { border: 1px solid rgba(245, 237, 224, .45); border-radius: 999px; padding: 6px 12px; background: none; color: var(--marfil); font: inherit; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.cine-sonido::before { content: "\266A  "; }
+.cine-sonido.on { background: var(--marfil); color: var(--oro); }
+/* luz del proyector, que sale de detras de las butacas */
+.haz {
+  position: relative; z-index: 0; height: clamp(110px, 14vw, 170px); margin-top: -2px;
+  background: linear-gradient(to top, rgba(255, 238, 205, .2), rgba(255, 238, 205, .05) 80%, transparent);
+  clip-path: polygon(0 0, 100% 0, 52% 100%, 48% 100%);
+  animation: haz 3s ease-in-out infinite alternate;
+}
+@keyframes haz { to { opacity: .7; } }
+/* dos filas de butacas, de espaldas */
+.butacas { position: relative; z-index: 2; margin: calc(clamp(110px, 14vw, 170px) * -0.72) -8vw 0; }
+.butacas i { display: block; height: 58px; background: radial-gradient(ellipse 26px 34px at 50% 100%, #1d050b 97%, transparent 100%) 0 100% / 62px 58px repeat-x; }
+.butacas i + i { height: 76px; margin-top: -40px; background: radial-gradient(ellipse 32px 42px at 50% 100%, #0c0104 97%, transparent 100%) 31px 100% / 74px 76px repeat-x; }
 @media (max-width: 640px) {
-  .mesa-fotos { height: 470px; border-radius: 12px; }
-  .foto-mesa { width: 110px; padding: 5px 5px 18px; }
+  .pantalla { aspect-ratio: 4 / 3; }
+  .cine-flecha { opacity: .85; width: 40px; height: 40px; font-size: 1.6rem; }
+  .cine-flecha.antes { left: 10px; } .cine-flecha.despues { right: 10px; }
+  .cine-chapa { top: 10px; right: 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .foto-mesa.cayendo { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .plano.activo img, .pantalla::after, .haz { animation: none; } }
