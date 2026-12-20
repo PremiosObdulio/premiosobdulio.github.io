@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=10";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=10";
+} from "./resultados.js?v=12";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=12";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -381,112 +381,107 @@ window.closeVideoLightboxHard = function () {
   });
 })();
 /* ============================================
-   EL CAMERINO — FOTOS COLGADAS DE CUERDAS
-   Cada pocos segundos una foto se da la vuelta y
-   enseña otra. Tocando una se ve en grande.
+   EL MONTÓN DE FOTOS SOBRE LA MESA
+   Cada pocos segundos cae otra foto encima. Se pueden
+   arrastrar y, tocándolas, se ven en grande.
 ============================================ */
 (function () {
   const TOTAL_FOTOS = 73;            // fotos/tiras/1.jpg ... 73.jpg
   const QUITADAS = [];               // numeros que no deben salir, ej: [12, 57]
-  const SEGUNDOS_CAMBIO = 1.8;       // cada cuanto se cambian fotos
-  const FOTOS_A_LA_VEZ = 2;          // cuantas fotos se cambian cada vez
+  const SEGUNDOS_ENTRE_FOTOS = 3.5;  // cada cuanto cae una foto nueva
+  const AL_EMPEZAR = 14;             // fotos que hay ya en la mesa
+  const MAXIMO = 24;                 // con mas, la de mas abajo se retira despacio
 
   const TODAS = Array.from({ length: TOTAL_FOTOS }, (_, i) => i + 1)
     .filter(n => !QUITADAS.includes(n))
     .map(n => `fotos/tiras/${n}.jpg`);
 
-  const cont = document.getElementById("tendedero");
-  if (!cont || !TODAS.length) return;
+  const mesa = document.getElementById("mesaFotos");
+  if (!mesa || !TODAS.length) return;
 
-  function mezclar(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
+  const cola = TODAS.slice();
+  for (let i = cola.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cola[i], cola[j]] = [cola[j], cola[i]];
+  }
+
+  let capa = 1;
+  const azar = (a, b) => a + Math.random() * (b - a);
+
+  function soltar(src, cayendo) {
+    const foto = document.createElement("figure");
+    foto.className = "foto-mesa" + (cayendo ? " cayendo" : "");
+    foto.style.setProperty("--r", azar(-22, 22).toFixed(1) + "deg");
+    foto.style.zIndex = ++capa;
+    const img = new Image();
+    img.alt = "";
+    img.draggable = false;
+    img.src = src;
+    foto.appendChild(img);
+    mesa.appendChild(foto);
+    // sitio al azar dentro de la mesa, segun lo que mide la foto
+    const oculta = !mesa.clientWidth;   // si aun no se ve, medidas aproximadas
+    const anchoF = oculta ? 18 : foto.offsetWidth / mesa.clientWidth * 100;
+    const altoF = oculta ? 38 : foto.offsetHeight / mesa.clientHeight * 100;
+    // de varios sitios al azar se queda con el mas alejado de las demas, para que se repartan
+    const otras = [...mesa.querySelectorAll(".foto-mesa:not(.retirada)")].filter(f => f !== foto)
+      .map(f => [parseFloat(f.style.left), parseFloat(f.style.top)]);
+    let mejor = null, lejos = -1;
+    for (let k = 0; k < 10; k++) {
+      const x = azar(1, Math.max(2, 99 - anchoF)), y = azar(1, Math.max(2, 97 - altoF));
+      const d = otras.length ? Math.min(...otras.map(([a, b]) => Math.hypot(a - x, (b - y) * 0.7))) : 1;
+      if (d > lejos) { lejos = d; mejor = [x, y]; }
     }
-    return a;
-  }
+    foto.style.left = mejor[0].toFixed(1) + "%";
+    foto.style.top = mejor[1].toFixed(1) + "%";
+    if (cayendo) foto.addEventListener("animationend", () => foto.classList.remove("cayendo"), { once: true });
+    arrastrable(foto, src);
 
-  let reserva = [];                  // fotos que no estan colgadas
-  let porCuerda = 0;
-  let reloj = null;
-
-  function cuantasPorCuerda() {
-    const w = cont.clientWidth || window.innerWidth;
-    if (w < 520) return 3;
-    if (w < 900) return 4;
-    if (w < 1300) return 5;
-    return 6;
-  }
-
-  function montar() {
-    const n = cuantasPorCuerda();
-    if (n === porCuerda) return;
-    porCuerda = n;
-    const fotos = mezclar(TODAS);
-    cont.innerHTML = "";
-    for (let c = 0; c < 3; c++) {
-      const cuerda = document.createElement("div");
-      cuerda.className = "cuerda";
-      cuerda.innerHTML = '<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q50 84 100 4"/></svg>';
-      for (let k = 0; k <= 2 * n; k++) {
-        if (k % 2) continue;             // una bombilla entre cada dos fotos
-        const t = k / (2 * n);
-        const b = document.createElement("span");
-        b.className = "bombilla";
-        b.style.left = (t * 100) + "%";
-        b.style.top = (4 + 160 * t * (1 - t) - 2) + "px";
-        cuerda.appendChild(b);
-      }
-      for (let i = 0; i < n; i++) {
-        const t = (i + 0.5) / n;
-        const fig = document.createElement("button");
-        fig.type = "button";
-        fig.className = "colgada";
-        fig.style.setProperty("--caida", (4 * t * (1 - t)).toFixed(3));
-        fig.style.setProperty("--r", (Math.random() * 10 - 5).toFixed(1) + "deg");
-        fig.style.setProperty("--vaiven", (3 + Math.random() * 2.5).toFixed(2) + "s");
-        fig.style.setProperty("--retraso", (-Math.random() * 4).toFixed(2) + "s");
-        const img = new Image();
-        img.loading = "lazy";
-        img.alt = "";
-        img.src = fotos.pop() || TODAS[0];
-        fig.appendChild(img);
-        fig.addEventListener("click", () => verEnGrande(img.src));
-        cuerda.appendChild(fig);
-      }
-      cont.appendChild(cuerda);
+    // si hay demasiadas, la de mas abajo se va despacio y vuelve a la cola
+    const todas = [...mesa.querySelectorAll(".foto-mesa:not(.retirada)")];
+    if (todas.length > MAXIMO) {
+      const abajo = todas.reduce((a, b) => (+a.style.zIndex < +b.style.zIndex ? a : b));
+      abajo.classList.add("retirada");
+      cola.push(abajo.querySelector("img").getAttribute("src"));
+      setTimeout(() => abajo.remove(), 1600);
     }
-    reserva = fotos;
   }
 
-  // Una foto vieja se cae de la cuerda y se cuelga otra nueva.
-  // Las nuevas salen por turnos (la que lleva mas tiempo sin salir), asi pasan todas.
-  function cambiarUna() {
-    if (!reserva.length) return;
-    const libres = [...cont.querySelectorAll(".colgada:not(.cae):not(.cuelga)")];
-    if (!libres.length) return;
-    const fig = libres[Math.floor(Math.random() * libres.length)];
-    const img = fig.querySelector("img");
-    const nueva = reserva.shift();
-    const precarga = new Image();
-    precarga.onload = precarga.onerror = () => {
-      fig.classList.add("cae");
-      setTimeout(() => {
-        reserva.push(img.getAttribute("src"));
-        img.src = nueva;
-        fig.style.setProperty("--r", (Math.random() * 10 - 5).toFixed(1) + "deg");
-        fig.classList.remove("cae");
-        fig.classList.add("cuelga");
-        setTimeout(() => fig.classList.remove("cuelga"), 700);
-      }, 650);
+  function caeOtra() {
+    if (document.hidden || !cola.length) return;
+    const src = cola.shift();
+    const pre = new Image();
+    pre.onload = pre.onerror = () => soltar(src, true);
+    pre.src = src;
+  }
+
+  // Arrastrar con el dedo o el raton; un toque sin mover la abre en grande
+  function arrastrable(foto, src) {
+    let x0, y0, l0, t0, movida = false;
+    foto.addEventListener("pointerdown", e => {
+      foto.setPointerCapture(e.pointerId);
+      foto.style.zIndex = ++capa;
+      foto.classList.add("cogida");
+      x0 = e.clientX; y0 = e.clientY; movida = false;
+      l0 = foto.offsetLeft; t0 = foto.offsetTop;
+    });
+    foto.addEventListener("pointermove", e => {
+      if (!foto.hasPointerCapture(e.pointerId)) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (Math.abs(dx) + Math.abs(dy) > 6) movida = true;
+      if (!movida) return;
+      const maxX = mesa.clientWidth - foto.offsetWidth * 0.5;
+      const maxY = mesa.clientHeight - foto.offsetHeight * 0.5;
+      foto.style.left = Math.min(Math.max(l0 + dx, -foto.offsetWidth * 0.3), maxX) / mesa.clientWidth * 100 + "%";
+      foto.style.top = Math.min(Math.max(t0 + dy, -foto.offsetHeight * 0.3), maxY) / mesa.clientHeight * 100 + "%";
+    });
+    const soltarla = () => {
+      foto.classList.remove("cogida");
+      if (!movida) verEnGrande(src);
+      movida = true;
     };
-    precarga.src = nueva;
-  }
-
-  function darLaVuelta() {
-    if (document.hidden) return;
-    for (let i = 0; i < FOTOS_A_LA_VEZ; i++) setTimeout(cambiarUna, i * 350);
+    foto.addEventListener("pointerup", soltarla);
+    foto.addEventListener("pointercancel", () => foto.classList.remove("cogida"));
   }
 
   // Foto en grande
@@ -503,15 +498,9 @@ window.closeVideoLightboxHard = function () {
   document.addEventListener("keydown", e => { if (e.key === "Escape") grande.hidden = true; });
 
   function iniciar() {
-    montar();
-    clearInterval(reloj);
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      reloj = setInterval(darLaVuelta, SEGUNDOS_CAMBIO * 1000);
-    }
+    for (let i = 0; i < AL_EMPEZAR && cola.length; i++) soltar(cola.shift(), false);
+    setInterval(caeOtra, SEGUNDOS_ENTRE_FOTOS * 1000);
   }
-  let espera;
-  window.addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(montar, 250); });
-
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();
