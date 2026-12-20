@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=13";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=13";
+} from "./resultados.js?v=14";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=14";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -381,33 +381,29 @@ window.closeVideoLightboxHard = function () {
   });
 })();
 /* ============================================
-   EL CINE — SE PROYECTAN FOTOS Y VIDEOS
-   Una cosa cada vez: las fotos duran unos segundos
-   y los videos se ven enteros.
+   EL MOSAICO — MURO DE FOTOS Y VIDEOS
+   Casillas de varios tamaños; cada poco una gira
+   como una carta y enseña otra foto o video.
 ============================================ */
 (function () {
   const TOTAL_FOTOS = 73;            // fotos/tiras/1.jpg ... 73.jpg
   const QUITADAS = [];               // numeros que no deben salir, ej: [12, 57]
-  const SEGUNDOS_FOTO = 5;           // lo que dura cada foto
-  const MAX_SEGUNDOS_VIDEO = 60;     // un video largo se corta aqui
+  const SEGUNDOS_GIRO = 1.7;         // cada cuanto gira una casilla
 
-  // Videos: videos/1.mp4, videos/2.mp4 ... (con su portada videos/1.jpg). Pon aqui sus numeros.
+  // Videos sin sonido: videos/1.mp4, videos/2.mp4 ... (con su portada videos/1.jpg). Pon aqui sus numeros.
   const VIDEOS = [
     // 1, 2, 3,
   ];
 
-  const FOTOS = Array.from({ length: TOTAL_FOTOS }, (_, i) => i + 1)
-    .filter(n => !QUITADAS.includes(n))
-    .map(n => ({ tipo: "foto", src: `fotos/tiras/${n}.jpg` }));
-  const PELIS = VIDEOS.map(n => ({ tipo: "video", src: `videos/${n}.mp4`, portada: `videos/${n}.jpg` }));
+  const COSAS = [
+    ...Array.from({ length: TOTAL_FOTOS }, (_, i) => i + 1)
+      .filter(n => !QUITADAS.includes(n))
+      .map(n => ({ tipo: "foto", src: `fotos/tiras/${n}.jpg` })),
+    ...VIDEOS.map(n => ({ tipo: "video", src: `videos/${n}.mp4`, portada: `videos/${n}.jpg` }))
+  ];
 
-  const pantalla = document.getElementById("pantallaCine");
-  if (!pantalla || !(FOTOS.length + PELIS.length)) return;
-  const btnAntes = document.getElementById("cineAntes");
-  const btnDespues = document.getElementById("cineDespues");
-  const btnSonido = document.getElementById("cineSonido");
-  const contador = document.getElementById("cineContador");
-  if (!PELIS.length && btnSonido) btnSonido.hidden = true;
+  const muro = document.getElementById("mosaico");
+  if (!muro || !COSAS.length) return;
 
   function mezclar(arr) {
     const a = arr.slice();
@@ -417,104 +413,96 @@ window.closeVideoLightboxHard = function () {
     }
     return a;
   }
+  const cola = mezclar(COSAS);
 
-  // los videos repartidos entre las fotos
-  function montarSesion() {
-    const fotos = mezclar(FOTOS), pelis = mezclar(PELIS);
-    const lista = fotos.slice();
-    const hueco = (fotos.length + pelis.length) / (pelis.length || 1);
-    pelis.forEach((v, i) => lista.splice(Math.floor(i * hueco) + 1, 0, v));
-    return lista;
-  }
-
-  let lista = montarSesion();
-  let pos = -1;
-  let reloj = null;
-  let conSonido = false;
-
-  function crearPlano(item) {
-    const plano = document.createElement("div");
-    plano.className = "plano";
-    if (item.tipo === "foto") {
-      plano.style.setProperty("--fondo", `url("${item.src}")`);
+  function pintar(cara, cosa) {
+    cara.innerHTML = "";
+    cara.dataset.src = cosa.src;
+    cara.dataset.tipo = cosa.tipo;
+    if (cosa.tipo === "foto") {
       const img = new Image();
       img.alt = "";
-      img.src = item.src;
-      plano.appendChild(img);
+      img.src = cosa.src;
+      cara.appendChild(img);
     } else {
-      plano.style.setProperty("--fondo", `url("${item.portada}")`);
       const v = document.createElement("video");
-      v.src = item.src;
-      v.poster = item.portada;
-      v.muted = !conSonido;
-      v.playsInline = true;
-      v.setAttribute("playsinline", "");
-      plano.appendChild(v);
-    }
-    return plano;
-  }
-
-  function proyectar(salto = 1) {
-    clearTimeout(reloj);
-    pos += salto;
-    if (pos >= lista.length) { lista = montarSesion(); pos = 0; }
-    if (pos < 0) pos = lista.length - 1;
-    const item = lista[pos];
-    if (contador) contador.textContent = `${pos + 1} / ${lista.length}`;
-
-    const viejo = pantalla.querySelector(".plano.activo");
-    const nuevo = crearPlano(item);
-    pantalla.appendChild(nuevo);
-    pantalla.classList.remove("parpadeo");
-    void pantalla.offsetWidth;
-    pantalla.classList.add("parpadeo");
-
-    const mostrar = () => {
-      nuevo.classList.add("activo");
-      if (viejo) {
-        viejo.classList.remove("activo");
-        const v = viejo.querySelector("video");
-        if (v) v.pause();
-        setTimeout(() => viejo.remove(), 1200);
-      }
-    };
-
-    if (item.tipo === "foto") {
-      const img = nuevo.querySelector("img");
-      if (img.complete) mostrar(); else { img.onload = img.onerror = mostrar; }
-      reloj = setTimeout(() => proyectar(1), SEGUNDOS_FOTO * 1000);
-      // deja la siguiente ya cargada
-      const sig = lista[pos + 1];
-      if (sig && sig.tipo === "foto") new Image().src = sig.src;
-    } else {
-      const v = nuevo.querySelector("video");
-      mostrar();
+      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.poster = cosa.portada;
+      v.src = cosa.src;
+      cara.appendChild(v);
       v.play().catch(() => {});
-      v.onended = () => proyectar(1);
-      v.onerror = () => proyectar(1);
-      reloj = setTimeout(() => proyectar(1), MAX_SEGUNDOS_VIDEO * 1000);
     }
   }
 
-  btnAntes?.addEventListener("click", () => proyectar(-1));
-  btnDespues?.addEventListener("click", () => proyectar(1));
-  btnSonido?.addEventListener("click", () => {
-    conSonido = !conSonido;
-    btnSonido.classList.toggle("on", conSonido);
-    btnSonido.setAttribute("aria-label", conSonido ? "Quitar sonido" : "Poner sonido");
-    pantalla.querySelectorAll("video").forEach(v => { v.muted = !conSonido; });
+  // 13 casillas: el CSS decide su tamaño y cuales se ven segun la pantalla
+  const LETRAS = "abcdefghijklm".split("");
+  LETRAS.forEach(l => {
+    const casilla = document.createElement("button");
+    casilla.type = "button";
+    casilla.className = "casilla c-" + l;
+    casilla.innerHTML = '<div class="carta"><div class="lado frente"></div><div class="lado detras"></div></div>';
+    pintar(casilla.querySelector(".frente"), cola.shift());
+    casilla.addEventListener("click", () => {
+      const cara = casilla.querySelector(casilla.classList.contains("girada") ? ".detras" : ".frente");
+      verEnGrande(cara.dataset.tipo, cara.dataset.src);
+    });
+    muro.appendChild(casilla);
   });
 
-  // pausa mientras la pestaña no se ve
-  document.addEventListener("visibilitychange", () => {
-    const v = pantalla.querySelector(".plano.activo video");
-    if (document.hidden) { clearTimeout(reloj); v?.pause(); }
-    else if (v) { v.play().catch(() => {}); reloj = setTimeout(() => proyectar(1), MAX_SEGUNDOS_VIDEO * 1000); }
-    else reloj = setTimeout(() => proyectar(1), SEGUNDOS_FOTO * 1000);
-  });
+  let ultima = null;
+  function girarUna() {
+    if (document.hidden || !cola.length) return;
+    const visibles = [...muro.querySelectorAll(".casilla")]
+      .filter(c => c.offsetParent && c !== ultima && !c.classList.contains("cambiando"));
+    if (!visibles.length) return;
+    const casilla = visibles[Math.floor(Math.random() * visibles.length)];
+    ultima = casilla;
+    const girada = casilla.classList.contains("girada");
+    const oculta = casilla.querySelector(girada ? ".frente" : ".detras");
+    const vista = casilla.querySelector(girada ? ".detras" : ".frente");
+    const cosa = cola.shift();
+    casilla.classList.add("cambiando");
+    const listo = () => {
+      pintar(oculta, cosa);
+      requestAnimationFrame(() => {
+        casilla.classList.toggle("girada");
+        setTimeout(() => {
+          // lo que se ha dejado de ver vuelve al final de la cola
+          if (vista.dataset.src) cola.push(COSAS.find(c => c.src === vista.dataset.src));
+          vista.querySelector("video")?.pause();
+          vista.innerHTML = "";
+          vista.dataset.src = "";
+          casilla.classList.remove("cambiando");
+        }, 900);
+      });
+    };
+    if (cosa.tipo === "foto") {
+      const pre = new Image();
+      pre.onload = pre.onerror = listo;
+      pre.src = cosa.src;
+    } else listo();
+  }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => proyectar(1));
-  else proyectar(1);
+  // En grande (los videos con sonido y controles)
+  const grande = document.createElement("div");
+  grande.className = "foto-grande";
+  grande.hidden = true;
+  document.body.appendChild(grande);
+  function verEnGrande(tipo, src) {
+    if (!src) return;
+    grande.innerHTML = (tipo === "video"
+      ? `<video src="${src}" controls autoplay playsinline></video>`
+      : `<img src="${src}" alt="">`) + '<button type="button" aria-label="Cerrar">&times;</button>';
+    grande.hidden = false;
+  }
+  function cerrar() { grande.querySelector("video")?.pause(); grande.hidden = true; grande.innerHTML = ""; }
+  grande.addEventListener("click", e => { if (e.target.tagName !== "VIDEO") cerrar(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !grande.hidden) cerrar(); });
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(girarUna, SEGUNDOS_GIRO * 1000);
+  }
 })();
 
 
