@@ -551,3 +551,7 @@ body:has(#login[style*="block"]) footer { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Nombre de verdad debajo del mote */
+.participante .nombre-real { margin-top: -6px; font-size: .74rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--apagado); text-align: center; }
+.nominado .nombre-real { display: block; margin-top: 1px; font: 700 .68rem/1.2 var(--texto); letter-spacing: .12em; text-transform: uppercase; opacity: .75; }

@@ -67,16 +67,17 @@ async function pedirALaHoja(accion, datos = {}) {
 ============================ */
 // Participantes. Con la hoja conectada (URL_HOJA) las contraseñas van en la hoja, no aquí.
 const loginMap = {
+  // Se entra con el nombre de verdad; en el reparto y al votar sale el mote.
   // PROVISIONAL: fotos con emoji y contraseñas aquí mientras no haya hoja de Google.
-  "José Antonia": { clave: "poli7", foto: "fotos/participantes/jose-antonia.svg", avatar: "fotos/participantes/jose-antonia.svg" },
-  "Roberta": { clave: "basket3", foto: "fotos/participantes/roberta.svg", avatar: "fotos/participantes/roberta.svg" },
-  "Isidora": { clave: "barba5", foto: "fotos/participantes/isidora.svg", avatar: "fotos/participantes/isidora.svg" },
-  "Asier": { clave: "anillo8", foto: "fotos/participantes/asier.svg", avatar: "fotos/participantes/asier.svg" },
-  "Gon": { clave: "morros4", foto: "fotos/participantes/gon.svg", avatar: "fotos/participantes/gon.svg" },
-  "Juanilla": { clave: "flamenca6", foto: "fotos/participantes/juanilla.svg", avatar: "fotos/participantes/juanilla.svg" },
-  "Calamara": { clave: "calamar2", foto: "fotos/participantes/calamara.svg", avatar: "fotos/participantes/calamara.svg" },
-  "María Porras": { clave: "cigarro9", foto: "fotos/participantes/maria-porras.svg", avatar: "fotos/participantes/maria-porras.svg" },
-  "Miguelita": { clave: "lengua1", foto: "fotos/participantes/miguelita.svg", avatar: "fotos/participantes/miguelita.svg" }
+  "Ana": { mote: "José Antonia", clave: "poli7", foto: "fotos/participantes/ana.svg", avatar: "fotos/participantes/ana.svg" },
+  "La Luci": { mote: "Roberta", clave: "basket3", foto: "fotos/participantes/la-luci.svg", avatar: "fotos/participantes/la-luci.svg" },
+  "Marta": { mote: "Isidora", clave: "barba5", foto: "fotos/participantes/marta.svg", avatar: "fotos/participantes/marta.svg" },
+  "Lucía": { mote: "Asier", clave: "anillo8", foto: "fotos/participantes/lucia.svg", avatar: "fotos/participantes/lucia.svg" },
+  "Laura Dueñas": { mote: "Gon", clave: "morros4", foto: "fotos/participantes/laura-duenas.svg", avatar: "fotos/participantes/laura-duenas.svg" },
+  "Nuria": { mote: "Juanilla", clave: "flamenca6", foto: "fotos/participantes/nuria.svg", avatar: "fotos/participantes/nuria.svg" },
+  "Laura Moreno": { mote: "Calamara", clave: "calamar2", foto: "fotos/participantes/laura-moreno.svg", avatar: "fotos/participantes/laura-moreno.svg" },
+  "Claudia": { mote: "María Porras", clave: "cigarro9", foto: "fotos/participantes/claudia.svg", avatar: "fotos/participantes/claudia.svg" },
+  "Irene": { mote: "Miguelita", clave: "lengua1", foto: "fotos/participantes/irene.svg", avatar: "fotos/participantes/irene.svg" }
 };
 
 /* ============================
@@ -177,7 +178,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
    CONTROL DE ACCESO 
 ============================ */
 // Administradores: los únicos que ven los resultados
-const ADMINS = ["Asier"];   // PROVISIONAL: falta decir quién más
+const ADMINS = [];   // PENDIENTE: nombres de quienes pueden ver los resultados
 
 function esAdmin() {
   return ADMINS.includes(localStorage.getItem("usuarioLogueado"));
@@ -649,7 +650,8 @@ const categoryImages = {
 
 // Las 10 personas, como opciones para votar
 const PERSONAS = Object.entries(loginMap).map(([nombre, info]) => ({
-  nombre,
+  nombre: info.mote || nombre,
+  real: nombre,
   foto: info.foto || info.avatar,
   cara: info.avatar
 }));
@@ -752,7 +754,7 @@ function pintarVotacion(cerrados = {}) {
 
       card.innerHTML = `
         ${mediaHTML}
-        <span>${nom.nombre}</span>
+        <span>${nom.nombre}${nom.real ? `<small class="nombre-real">${nom.real}</small>` : ""}</span>
       `;
 
       card.setAttribute("role", "button");
@@ -1282,6 +1284,7 @@ window.addEventListener("click", (e) => {
 // ===============================
 // DESCRIPCIONES DE PARTICIPANTES
 // ===============================
+// Van por mote, que es lo que sale en cada ficha
 const descripciones = {
   "José Antonia": "",
   "Roberta": "",
