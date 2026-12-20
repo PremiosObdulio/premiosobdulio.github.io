@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=39";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=39";
+} from "./resultados.js?v=41";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=41";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -679,6 +679,16 @@ const CATEGORIAS_VOTACION = {
   "Huella digital": PERSONAS,
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
+  "Mote / frase del año": [
+    { nombre: "«Cagar una piña o mear una uva»" },
+    { nombre: "«Nunca digas que de este agua nunca beberás, porque el camino puede ser largo y te puede dar sed» (Ana)" },
+    { nombre: "«Van a ir unas de Brasil con culotes y nosotras hechas unas feas de moro» (Lucía)" },
+    { nombre: "«Dúchate, que hueles» (Todas)" },
+    { nombre: "«Tenemos complejo de gordos» (Laura Dueñas)" },
+    { nombre: "«DEPILAROS EL HIGO, QUE NOS VAMOS» (Laura Moreno)" },
+    { nombre: "«¿Vosotras chupáis los huevos?» (Irene)" },
+    { nombre: "«No hay que ser tan ratonas JAJAJAJAJAJAJAJJAA» (Todas)" },
+  ],
   "Lío del año": [
     { nombre: "Calamardo y Laura More", foto: "fotos/opciones/lio-1.jpg", forma: 0.843 },
     { nombre: "Mario Porras y Claudia", foto: "fotos/opciones/lio-2.jpg", forma: 0.927 },

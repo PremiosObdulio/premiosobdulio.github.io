@@ -314,3 +314,10 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   #votacion .paso.con-fotos .paso-titulo { text-align: left; }
   #votacion .paso.con-fotos .grid-nominados.fotos { padding: 10px 8px 12px; }
 }
+
+/* Frases: letra más contenida para que quepan las largas */
+#votacion .grid-nominados.frases .nominado > span { font-size: clamp(1.05rem, min(1.45vw, 3svh), 1.6rem); line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 760px) {
+  #votacion .grid-nominados.frases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  #votacion .grid-nominados.frases .nominado > span { padding: 8px 10px; font-size: 1.02rem; }
+}
