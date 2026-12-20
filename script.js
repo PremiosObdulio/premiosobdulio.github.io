@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=33";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=33";
+} from "./resultados.js?v=34";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=34";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -679,6 +679,14 @@ const CATEGORIAS_VOTACION = {
   "Huella digital": PERSONAS,
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
+  "Pareja del año": [
+    { nombre: "Pareja 1", foto: "fotos/opciones/pareja-1.jpg", forma: 0.689 },
+    { nombre: "Pareja 2", foto: "fotos/opciones/pareja-2.jpg", forma: 1.023 },
+    { nombre: "Pareja 3", foto: "fotos/opciones/pareja-3.jpg", forma: 0.998 },
+    { nombre: "Pareja 4", foto: "fotos/opciones/pareja-4.jpg", forma: 0.875 },
+    { nombre: "Pareja 5", foto: "fotos/opciones/pareja-5.jpg", forma: 1.021 },
+    { nombre: "Pareja 6", foto: "fotos/opciones/pareja-6.jpg", forma: 1.022 },
+  ],
   "Vídeo del año": [
     { nombre: "Ana sin poder mear en otro sitio", video: "videos/votar/video-1.mp4", poster: "videos/votar/video-1.jpg", forma: 0.564 },
     { nombre: "El ano abierto de Laura", video: "videos/votar/video-2.mp4", poster: "videos/votar/video-2.jpg", forma: 0.564 },
