@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=38";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=38";
+} from "./resultados.js?v=39";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=39";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -688,15 +688,15 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Chinchilla y Laura Moreno", foto: "fotos/opciones/lio-5.jpg", forma: 1.004 },
     { nombre: "Isi y Marta", foto: "fotos/opciones/lio-6.jpg", forma: 1.038 },
     { nombre: "Gon y Laura Dueñas", foto: "fotos/opciones/lio-7.jpg", forma: 1.004 },
+    { nombre: "Claudia y Chefa", foto: "fotos/opciones/lio-9.jpg", forma: 1.021 },
   ],
   "Pareja del año": [
-    { nombre: "Pareja 1", foto: "fotos/opciones/pareja-1.jpg", forma: 0.689 },
-    { nombre: "Pareja 2", foto: "fotos/opciones/pareja-2.jpg", forma: 1.023 },
-    { nombre: "Pareja 3", foto: "fotos/opciones/pareja-3.jpg", forma: 0.998 },
-    { nombre: "Pareja 4", foto: "fotos/opciones/pareja-4.jpg", forma: 0.875 },
-    { nombre: "Pareja 5", foto: "fotos/opciones/pareja-5.jpg", forma: 1.021 },
-    { nombre: "Pareja 6", foto: "fotos/opciones/pareja-6.jpg", forma: 1.022 },
-    { nombre: "Pareja 7", foto: "fotos/opciones/pareja-7.jpg", forma: 0.963 },
+    { nombre: "Roberto y Luci", foto: "fotos/opciones/pareja-1.jpg", forma: 0.689 },
+    { nombre: "Asier y Lucía", foto: "fotos/opciones/pareja-2.jpg", forma: 1.023 },
+    { nombre: "Hugo y Laura", foto: "fotos/opciones/pareja-3.jpg", forma: 0.998 },
+    { nombre: "Miguel y Irene", foto: "fotos/opciones/pareja-4.jpg", forma: 0.875 },
+    { nombre: "Enrique y Ana", foto: "fotos/opciones/pareja-6.jpg", forma: 1.022 },
+    { nombre: "Juan y Nuria", foto: "fotos/opciones/pareja-7.jpg", forma: 0.963 },
   ],
   "Vídeo del año": [
     { nombre: "Ana sin poder mear en otro sitio", video: "videos/votar/video-1.mp4", poster: "videos/votar/video-1.jpg", forma: 0.564 },
