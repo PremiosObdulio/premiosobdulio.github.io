@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=15";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=15";
+} from "./resultados.js?v=16";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=16";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -626,7 +626,20 @@ window.cargarTuVotacion = cargarTuVotacion;
 const DEFAULT_PLACA = "fotos/logo-obdulio.svg";
 
 const categoryImages = {
-  // "Gracioso": "fotos/categorias/gracioso.svg",
+  "Borracha del año": "fotos/categorias/borracha.svg",
+  "Fail del año": "fotos/categorias/fail.svg",
+  "MVP del año": "fotos/categorias/mvp.svg",
+  "Fiesta del año": "fotos/categorias/fiesta.svg",
+  "Fiestera del año": "fotos/categorias/fiestera.svg",
+  "Foto del año": "fotos/categorias/foto.svg",
+  "Vídeo del año": "fotos/categorias/video.svg",
+  "Mote / frase del año": "fotos/categorias/frase.svg",
+  "Outfit del año": "fotos/categorias/outfit.svg",
+  "Lío del año": "fotos/categorias/lio.svg",
+  "Sticker del año": "fotos/categorias/sticker.svg",
+  "Pareja del año": "fotos/categorias/pareja.svg",
+  "Huella digital": "fotos/categorias/huella.svg",
+  "Viajera del año": "fotos/categorias/viajera.svg",
 };
 
 
@@ -659,10 +672,14 @@ const PERSONAS = Object.entries(loginMap).map(([nombre, info]) => ({
 }));
 
 const CATEGORIAS_VOTACION = {
-  // Para votar a cualquiera de los participantes:
-  // "Gracioso": PERSONAS,
-  // Para votar entre opciones con foto (o sin foto, solo texto):
-  // "Foto": [ { nombre: "...", foto: "fotos/opciones/foto-1.jpg", forma: 1.33 } ],
+  // Premios a personas: se vota entre las participantes
+  "Borracha del año": PERSONAS,
+  "MVP del año": PERSONAS,
+  "Fiestera del año": PERSONAS,
+  "Huella digital": PERSONAS,
+  "Viajera del año": PERSONAS,
+  // Premios a cosas: faltan las opciones (con foto o solo texto), ej:
+  // "Foto del año": [ { nombre: "...", foto: "fotos/opciones/foto-1.jpg", forma: 1.33 } ],
 };
 
 
