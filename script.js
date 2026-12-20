@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=6";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=6";
+} from "./resultados.js?v=7";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=7";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -29,9 +29,7 @@ async function pedirALaHoja(accion, datos = {}) {
    COLLAGE LOGIN
 ============================ */
 (function () {
-  const IMAGES = [
-    // "fotos/grupo/1.jpg", "fotos/grupo/2.jpg", ...
-  ];   // fotos del mural del login (se eligen 12 al azar)
+  const IMAGES = Array.from({ length: 73 }, (_, i) => `fotos/tiras/${i + 1}.jpg`);   // fotos del mural del login (se eligen 12 al azar)
 
   const cont = document.getElementById('loginCollage');
   if (!cont) return;
@@ -389,7 +387,7 @@ window.closeVideoLightboxHard = function () {
   const SEGUNDOS_POR_FOTO = 6;       // velocidad (menos = mas rapido)
   const FOTOS_POR_LADO = 60;         // fotos por columna
 
-  const TOTAL_FOTOS = 0;             // fotos/tiras/1.jpg ... 221.jpg
+  const TOTAL_FOTOS = 73;            // fotos/tiras/1.jpg ... 73.jpg
   const QUITADAS = [];               // numeros que no deben salir, ej: [12, 57]
 
   const TODAS = Array.from({ length: TOTAL_FOTOS }, (_, i) => i + 1)
