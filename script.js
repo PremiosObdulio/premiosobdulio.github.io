@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=65";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=65";
+} from "./resultados.js?v=66";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=66";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -72,7 +72,7 @@ const loginMap = {
   "La Luci": { mote: "Roberta", foto: "fotos/participantes/la-luci.jpg", avatar: "fotos/participantes/caras/la-luci.jpg?v=2" },
   "Marta": { mote: "Isidora", foto: "fotos/participantes/marta.jpg", avatar: "fotos/participantes/caras/marta.jpg?v=2" },
   "Lucía": { mote: "Asier", foto: "fotos/participantes/lucia.jpg", avatar: "fotos/participantes/caras/lucia.jpg?v=2" },
-  "Laura Dueñas": { mote: "Gon", foto: "fotos/participantes/laura-duenas.jpg", avatar: "fotos/participantes/caras/laura-duenas.jpg?v=2" },
+  "Laura Dueñas": { mote: "Gon", foto: "fotos/participantes/laura-duenas.jpg?v=2", avatar: "fotos/participantes/caras/laura-duenas.jpg?v=2" },
   "Nuria": { mote: "Juanilla", foto: "fotos/participantes/nuria.jpg", avatar: "fotos/participantes/caras/nuria.jpg?v=2" },
   "Laura Moreno": { mote: "Calamara", foto: "fotos/participantes/laura-moreno.jpg", avatar: "fotos/participantes/caras/laura-moreno.jpg?v=2" },
   "Claudia": { mote: "María Porras", foto: "fotos/participantes/claudia.jpg", avatar: "fotos/participantes/caras/claudia.jpg?v=2" },
