@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=68";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=68";
+} from "./resultados.js?v=69";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=69";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -697,9 +697,12 @@ const CATEGORIAS_VOTACION = {
     { nombre: "El escote", foto: "fotos/opciones/outfit-3.jpg", forma: 1.256 },
     { nombre: "Shrek", foto: "fotos/opciones/outfit-4.jpg", forma: 0.755 },
     { nombre: "Oktoberfest", foto: "fotos/opciones/outfit-5.jpg", forma: 0.745 },
-    { nombre: "Las calvas", foto: "fotos/opciones/outfit-6.jpg", forma: 1.248 },
+    { nombre: "Pitbull", foto: "fotos/opciones/outfit-6.jpg", forma: 1.248 },
     { nombre: "Gorro de Papá Noel", foto: "fotos/opciones/outfit-7.jpg", forma: 0.750 },
-    { nombre: "El traje blanco", foto: "fotos/opciones/outfit-8.jpg", forma: 0.720 },
+    { nombre: "Traje del patriarca", foto: "fotos/opciones/outfit-8.jpg", forma: 0.720 },
+    { nombre: "Gorro de satén", foto: "fotos/opciones/outfit-9.jpg", forma: 0.691 },
+    { nombre: "Sorpresa en la falda", foto: "fotos/opciones/outfit-10.jpg", forma: 0.631 },
+    { nombre: "Metrikpull", foto: "fotos/opciones/outfit-11.jpg", forma: 0.596 },
   ],
   "Huella digital": [
     { nombre: "Marta", video: "videos/votar/huella-7.mp4", poster: "videos/votar/huella-7.jpg", forma: 0.550 },
