@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=72";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=72";
+} from "./resultados.js?v=73";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=73";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -680,16 +680,16 @@ const CATEGORIAS_VOTACION = {
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
   "Sticker del año": [
-    { nombre: "Sticker 1", foto: "fotos/opciones/sticker-1.jpg", forma: 1.912 },
-    { nombre: "Sticker 2", foto: "fotos/opciones/sticker-2.jpg", forma: 1.050 },
-    { nombre: "Sticker 3", foto: "fotos/opciones/sticker-3.jpg", forma: 1.125 },
-    { nombre: "Sticker 4", foto: "fotos/opciones/sticker-4.jpg", forma: 0.786 },
-    { nombre: "Sticker 5", foto: "fotos/opciones/sticker-5.jpg", forma: 0.755 },
-    { nombre: "Sticker 6", foto: "fotos/opciones/sticker-6.jpg", forma: 0.823 },
-    { nombre: "Sticker 7", foto: "fotos/opciones/sticker-7.jpg", forma: 1.022 },
-    { nombre: "Sticker 8", foto: "fotos/opciones/sticker-8.jpg", forma: 0.860 },
-    { nombre: "Sticker 9", foto: "fotos/opciones/sticker-9.jpg", forma: 0.582 },
-    { nombre: "Sticker 10", foto: "fotos/opciones/sticker-10.jpg", forma: 1.023 },
+    { nombre: "El enfermo", foto: "fotos/opciones/sticker-1.jpg", forma: 1.912 },
+    { nombre: "Maluma baby", foto: "fotos/opciones/sticker-2.jpg", forma: 1.050 },
+    { nombre: "Chefa y sus uñas", foto: "fotos/opciones/sticker-3.jpg", forma: 1.125 },
+    { nombre: "Pollito pío", foto: "fotos/opciones/sticker-4.jpg", forma: 0.786 },
+    { nombre: "Brindo por tu chocho lindo", foto: "fotos/opciones/sticker-5.jpg", forma: 0.755 },
+    { nombre: "Gordos", foto: "fotos/opciones/sticker-6.jpg", forma: 0.823 },
+    { nombre: "Mirada desgarradora", foto: "fotos/opciones/sticker-7.jpg", forma: 1.022 },
+    { nombre: "La familia Aliaga Montaña Perruna", foto: "fotos/opciones/sticker-8.jpg", forma: 0.860 },
+    { nombre: "Gerardo calamerdo", foto: "fotos/opciones/sticker-9.jpg", forma: 0.582 },
+    { nombre: "Seduction", foto: "fotos/opciones/sticker-10.jpg", forma: 1.023 },
   ],
   "Fail del año": [
     { nombre: "Mierda gorda de Nuria", foto: "fotos/opciones/fail-1.jpg", forma: 0.740 },
