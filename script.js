@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=63";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=63";
+} from "./resultados.js?v=64";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=64";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -1403,16 +1403,17 @@ window.addEventListener("click", (e) => {
 // ===============================
 // Van por mote, que es lo que sale en cada ficha
 const descripciones = {
-  "José Antonia": "",
-  "Roberta": "",
-  "Isidora": "",
-  "Asier": "",
-  "Gon": "",
-  "Juanilla": "",
-  "Calamara": "",
-  "María Porras": "",
-  "Miguelita": ""
+  "José Antonia": "La más bajita del grupo y también la que menos pisa el pueblo, porque está a un paso de convertirse en alicantina de adopción. Este año ha decidido soltarse la melena y descubrir de verdad lo que es la fiesta, ¡que ya era hora! Eso sí, podrá salir todo lo que quiera, pero sigue siendo una chica puntual y responsable, de las que se pegan una buena ducha bien temprano para llegar a su hora como un reloj.",
+  "Roberta": "La madre del grupo, siempre preparada para cualquier imprevisto porque en su bolso puedes encontrar absolutamente de todo. Tiene tanta prisa por casarse y formar su propia familia que, como nos descuidemos, aparece un día con la vida entera resuelta. Futura profesora de las que no van a regañar demasiado a sus alumnos, porque paciencia no le falta. Es de las que menos disfruta de la fiesta, pero siempre está ahí para poner un poquito de cordura entre tanto desastre.",
+  "Isidora": "La más dramática del grupo, capaz de convertir cualquier anécdota en una historia digna de una serie, y lo mejor es que cada vez que la cuenta va subiendo de nivel. Tiene un humor increíble, poquísima vergüenza y ningún filtro a la hora de decir lo que piensa. Sincera, directa y sin pelos en la lengua. Y, por supuesto, la más tetona del grupo, porque hay títulos que no se pueden discutir.",
+  "Asier": "La indecisa oficial del grupo, capaz de darle mil vueltas a cualquier decisión, pero siempre con un comentario que termina haciendo reír a todas. Una auténtica patriota, de las que llevan desde el principio y forman parte de la historia del grupo. Eso sí, hay una cosa que tiene clarísima: no puede faltar en ninguna foto grupal. Si no sale ella, la foto directamente no cuenta.",
+  "Gon": "La más fiestera del grupo, siempre dispuesta a alargar la noche y con un aguante que parece no tener límites, tanto de fiesta como para seguir resistiéndose a Alberto. Tiene muchísimo carácter, las cosas claras y, aunque pueda hacerse la difícil, con Gon parece que siempre hay ganas de repetir.",
+  "Juanilla": "La hipocondríaca oficial del grupo, siempre pendiente de cualquier síntoma, pero con una energía que no se le acaba nunca. Vaya donde vaya, lleva el ambiente consigo y es imposible aburrirse a su lado. No tiene novio, pero está prácticamente casada con su amigo. Fiestera por naturaleza y fiel al ron, porque para ella no hay fiesta que se precie sin una buena copa.",
+  "Calamara": "La más noviera y cariñosa del grupo, incapaz de irse sin repartir besos y muestras de cariño a todo el mundo. Es una chica de gustos sencillos, de las que no necesitan grandes lujos: donde esté un buen bocadillo de lomo que se quite todo lo demás. Su mejor amigo es Gonxu, una amistad que ya es patrimonio del grupo.",
+  "María Porras": "La anfitriona oficial del grupo, porque su casa es la casa de todas y siempre tiene las puertas abiertas. Experta en decir que nunca más volverá a hacerse flequillo y aparecer al día siguiente con uno nuevo y un cambio de look que nadie veía venir. De las que se lían con un chico y, sin darse cuenta, ya se han pillado. Detrás de sus cambios de look y sus idas y venidas amorosas, tiene un corazón enorme y una sensibilidad que la hace especialmente especial. Aunque a veces se haga la dura, es de las más vulnerables del grupo.",
+  "Miguelita": "La nueva incorporación del grupo, pero que ha conseguido conquistar nuestros corazones en tiempo récord. Fan de Metrika, pedorra oficial y enamorada hasta las trancas de su novio Miguel. Ha llegado la última, pero parece que lleva aquí toda la vida."
 };
+
 
 
 // ===============================
