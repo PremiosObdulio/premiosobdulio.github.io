@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=70";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=70";
+} from "./resultados.js?v=71";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=71";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -679,6 +679,18 @@ const CATEGORIAS_VOTACION = {
   "Fiestera del año": PERSONAS,
   "Viajera del año": PERSONAS,
   // Premios a cosas: faltan las opciones (con foto o solo texto)
+  "Sticker del año": [
+    { nombre: "Sticker 1", foto: "fotos/opciones/sticker-1.jpg", forma: 1.912 },
+    { nombre: "Sticker 2", foto: "fotos/opciones/sticker-2.jpg", forma: 1.050 },
+    { nombre: "Sticker 3", foto: "fotos/opciones/sticker-3.jpg", forma: 1.125 },
+    { nombre: "Sticker 4", foto: "fotos/opciones/sticker-4.jpg", forma: 0.786 },
+    { nombre: "Sticker 5", foto: "fotos/opciones/sticker-5.jpg", forma: 0.755 },
+    { nombre: "Sticker 6", foto: "fotos/opciones/sticker-6.jpg", forma: 0.823 },
+    { nombre: "Sticker 7", foto: "fotos/opciones/sticker-7.jpg", forma: 1.022 },
+    { nombre: "Sticker 8", foto: "fotos/opciones/sticker-8.jpg", forma: 0.860 },
+    { nombre: "Sticker 9", foto: "fotos/opciones/sticker-9.jpg", forma: 0.582 },
+    { nombre: "Sticker 10", foto: "fotos/opciones/sticker-10.jpg", forma: 1.023 },
+  ],
   "Fail del año": [
     { nombre: "Mierda gorda de Nuria", foto: "fotos/opciones/fail-1.jpg", forma: 0.740 },
     { nombre: "Foto invisible", video: "videos/votar/fail-1.mp4", poster: "videos/votar/fail-1.jpg", forma: 0.750 },
